@@ -3,644 +3,361 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AETHELRED Partners — holding comercial para consultoria, assessoria financeira, intermediação de negócios e operações internacionais com validação documental." />
-  <meta name="theme-color" content="#111713" />
-  <title>AETHELRED Partners — Holding Comercial, Consultoria e Operações Internacionais</title>
+  <meta name="description" content="AETHELRED Partners — holding comercial para consultoria, intermediação de negócios e operações internacionais." />
+  <meta name="theme-color" content="#0d130f" />
+  <title>AETHELRED Partners — Holding Comercial</title>
   <style>
     :root {
-      --obsidian: #111713;
-      --ink: #18221d;
-      --deep: #0b100d;
-      --cream: #f6efe3;
-      --paper: #fbf7ef;
-      --champagne: #d9c398;
+      --green-950: #0d130f;
+      --green-900: #121a15;
+      --green-800: #1d2a22;
+      --cream-50: #fbf7ef;
+      --cream-100: #f3eadb;
+      --cream-200: #e1cfaa;
       --gold: #b89455;
-      --old-gold: #8b6d39;
-      --muted: #766f63;
-      --line: rgba(184, 148, 85, .28);
-      --line-dark: rgba(217, 195, 152, .36);
-      --shadow: 0 34px 80px rgba(13, 16, 13, .16);
+      --gold-soft: #d9c398;
+      --ink: #18221d;
+      --muted: #70695e;
+      --line: rgba(184,148,85,.24);
+      --line-dark: rgba(217,195,152,.24);
       --max: 1180px;
       --ease: cubic-bezier(.2,.7,.2,1);
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      background: var(--cream-50);
       color: var(--ink);
-      background: var(--paper);
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       text-rendering: geometricPrecision;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .55;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(184,148,85,.15), transparent 31vw),
-        radial-gradient(circle at 90% 8%, rgba(32,45,38,.12), transparent 28vw),
-        linear-gradient(90deg, rgba(184,148,85,.045) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(184,148,85,.035) 1px, transparent 1px);
-      background-size: auto, auto, 86px 86px, 86px 86px;
-      z-index: -2;
-    }
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: url("assets/aethelred_monogram_transparent.png");
-      background-repeat: no-repeat;
-      background-position: calc(100% + 120px) 110px;
-      background-size: min(46vw, 560px);
-      opacity: .045;
-      z-index: -1;
-    }
     a { color: inherit; text-decoration: none; }
     img { display: block; max-width: 100%; }
     .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
-    .serif {
-      font-family: Didot, "Bodoni 72", "Bodoni 72 Smallcaps", "Times New Roman", Georgia, serif;
-      letter-spacing: .035em;
-    }
+    .serif { font-family: Didot, "Bodoni 72", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .018em; }
     .eyebrow {
-      color: var(--old-gold);
+      color: var(--gold);
       font-size: 11px;
-      line-height: 1.1;
       letter-spacing: .22em;
+      line-height: 1;
       text-transform: uppercase;
       font-weight: 700;
     }
 
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      left: 16px;
-      background: var(--obsidian);
-      color: var(--champagne);
-      padding: 10px 14px;
-      z-index: 200;
-      border: 1px solid var(--line-dark);
-      transition: top .2s;
-    }
-    .skip-link:focus { top: 10px; }
+    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 200; padding: 10px 14px; background: var(--green-950); color: var(--gold-soft); border: 1px solid var(--line-dark); }
+    .skip-link:focus { top: 12px; }
 
     .nav {
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(217,195,152,.22);
-      background: rgba(17,23,19,.82);
-      backdrop-filter: blur(18px) saturate(135%);
-      color: var(--cream);
+      background: rgba(13,19,15,.88);
+      backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--line-dark);
+      color: var(--cream-50);
     }
     .nav-inner {
-      height: 76px;
+      height: 72px;
       display: grid;
-      grid-template-columns: 220px 1fr 220px;
+      grid-template-columns: 190px 1fr 190px;
       align-items: center;
       gap: 24px;
     }
-    .nav-brand img { height: 40px; width: auto; }
-    .nav-links { display: flex; justify-content: center; gap: 30px; }
-    .nav-links a {
-      font-size: 12px;
-      letter-spacing: .11em;
+    .brand-lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--cream-50); }
+    .brand-lockup img { height: 34px; width: auto; opacity: .92; }
+    .brand-word { display: grid; gap: 2px; line-height: 1; }
+    .brand-word strong { font-size: 13px; letter-spacing: .22em; font-weight: 600; color: var(--cream-50); }
+    .brand-word span { font-size: 9px; letter-spacing: .26em; color: rgba(217,195,152,.74); text-transform: uppercase; }
+    .nav-links { display: flex; justify-content: center; align-items: center; gap: 28px; }
+    .nav-links a, .nav-action a, .nav-toggle {
+      font-size: 11px;
+      letter-spacing: .15em;
       text-transform: uppercase;
-      color: rgba(246,239,227,.78);
-      transition: color .2s var(--ease);
+      color: rgba(251,247,239,.74);
     }
-    .nav-links a:hover { color: var(--champagne); }
+    .nav-links a:hover { color: var(--gold-soft); }
     .nav-action { justify-self: end; }
     .nav-action a {
-      display: inline-flex;
       min-height: 38px;
+      display: inline-flex;
       align-items: center;
-      border: 1px solid rgba(217,195,152,.44);
       padding: 0 16px;
-      color: var(--champagne);
-      font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      border: 1px solid rgba(217,195,152,.36);
+      color: var(--gold-soft);
       transition: background .2s var(--ease), color .2s var(--ease);
     }
-    .nav-action a:hover { background: var(--champagne); color: var(--obsidian); }
-    .nav-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid rgba(217,195,152,.44);
-      color: var(--champagne);
-      padding: 6px 10px;
-      font-size: 12px;
-      letter-spacing: .12em;
+    .nav-action a:hover { background: var(--gold-soft); color: var(--green-950); }
+    .nav-toggle { display: none; background: transparent; border: 1px solid rgba(217,195,152,.36); padding: 8px 11px; color: var(--gold-soft); cursor: pointer; }
+
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      letter-spacing: .14em;
       text-transform: uppercase;
-      cursor: pointer;
+      transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
     }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--green-950); }
+    .btn-outline { border-color: rgba(217,195,152,.42); color: var(--cream-50); }
+    .btn-outline:hover { background: rgba(217,195,152,.09); border-color: var(--gold-soft); }
+    .btn-dark { border-color: var(--line); color: var(--ink); }
+    .btn-dark:hover { background: var(--green-950); color: var(--cream-50); border-color: var(--green-950); }
 
     .hero {
-      min-height: 100vh;
-      padding: 150px 0 86px;
-      color: var(--cream);
+      min-height: 92vh;
+      padding: 134px 0 72px;
       background:
-        linear-gradient(115deg, rgba(11,16,13,.98) 0%, rgba(17,23,19,.94) 45%, rgba(32,45,38,.86) 100%),
-        radial-gradient(circle at 80% 28%, rgba(184,148,85,.26), transparent 32vw);
-      position: relative;
+        linear-gradient(120deg, rgba(13,19,15,.98), rgba(18,26,21,.96) 52%, rgba(29,42,34,.90)),
+        radial-gradient(circle at 82% 28%, rgba(217,195,152,.16), transparent 35vw);
+      color: var(--cream-50);
       overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      right: -12vw;
-      top: 11vh;
-      width: min(58vw, 700px);
-      height: min(58vw, 700px);
-      border: 1px solid rgba(217,195,152,.22);
-      border-radius: 50%;
-      box-shadow: inset 0 0 0 1px rgba(217,195,152,.08), 0 0 90px rgba(184,148,85,.08);
+      position: relative;
     }
     .hero::after {
       content: "";
       position: absolute;
-      right: -4vw;
-      bottom: -8vw;
+      right: clamp(-180px, -8vw, -80px);
+      bottom: -160px;
       width: min(48vw, 560px);
       height: min(48vw, 560px);
       background: url("assets/aethelred_monogram_transparent.png") center/contain no-repeat;
-      opacity: .16;
-      filter: saturate(.8);
+      opacity: .10;
     }
-    .hero-grid {
+    .hero-layout {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(340px, .78fr);
-      gap: clamp(42px, 7vw, 96px);
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: clamp(48px, 8vw, 116px);
       align-items: end;
     }
-    .hero-mark {
-      width: 120px;
-      margin-bottom: 30px;
-      opacity: .96;
-    }
+    .hero-mark { width: 92px; margin-bottom: 42px; }
     .hero h1 {
-      margin: 0;
-      max-width: 830px;
-      font-weight: 400;
-      font-size: clamp(40px, 6.6vw, 82px);
+      max-width: 760px;
+      margin: 14px 0 0;
+      font-size: clamp(46px, 7.2vw, 84px);
       line-height: .98;
-      letter-spacing: .02em;
       text-transform: uppercase;
-      text-wrap: balance;
     }
     .hero-lead {
-      max-width: 650px;
-      margin: 28px 0 0;
-      color: rgba(246,239,227,.78);
-      font-size: clamp(17px, 2vw, 21px);
-      line-height: 1.6;
+      max-width: 610px;
+      margin: 24px 0 0;
+      color: rgba(251,247,239,.72);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.55;
       font-weight: 300;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 38px; }
-    .btn {
-      min-height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 20px;
-      border: 1px solid transparent;
-      font-size: 12px;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      transition: transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--champagne); color: var(--obsidian); border-color: var(--champagne); }
-    .btn-outline { color: var(--cream); border-color: rgba(217,195,152,.46); }
-    .btn-outline:hover { background: rgba(217,195,152,.10); border-color: var(--champagne); }
-
-    .hero-card {
-      border: 1px solid var(--line-dark);
-      background: linear-gradient(180deg, rgba(246,239,227,.08), rgba(246,239,227,.035));
-      backdrop-filter: blur(14px);
-      padding: 30px;
-      box-shadow: 0 40px 100px rgba(0,0,0,.22);
-      max-width: 460px;
-      justify-self: end;
-    }
-    .hero-card-title {
-      color: var(--champagne);
-      font-size: 12px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-      font-weight: 700;
-    }
-    .hero-signal { padding: 17px 0; border-top: 1px solid rgba(217,195,152,.18); }
-    .hero-signal:first-of-type { border-top: 0; padding-top: 0; }
-    .hero-signal strong { display: block; color: var(--cream); font-size: 15px; margin-bottom: 5px; }
-    .hero-signal span { display: block; color: rgba(246,239,227,.66); font-size: 14px; line-height: 1.55; }
-
-    .positioning {
-      margin-top: -1px;
-      background: var(--obsidian);
-      color: var(--cream);
-      border-top: 1px solid rgba(217,195,152,.18);
-      border-bottom: 1px solid rgba(217,195,152,.18);
-    }
-    .positioning-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-left: 1px solid rgba(217,195,152,.22);
-      border-right: 1px solid rgba(217,195,152,.22);
-    }
-    .positioning-cell {
-      min-height: 146px;
-      padding: 28px;
-      border-right: 1px solid rgba(217,195,152,.22);
-    }
-    .positioning-cell:last-child { border-right: 0; }
-    .positioning-cell span { color: var(--gold); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; letter-spacing: .14em; }
-    .positioning-cell strong { display: block; margin: 20px 0 8px; font-size: 18px; font-weight: 500; }
-    .positioning-cell p { margin: 0; color: rgba(246,239,227,.65); font-size: 14px; line-height: 1.6; }
-
-    .services {
-      background: var(--paper);
-    }
-    .services-head {
-      padding: clamp(82px, 10vw, 132px) 0 48px;
-    }
-    .services-head h2 {
-      margin: 14px 0 0;
-      font-size: clamp(32px, 4.2vw, 54px);
-      line-height: 1.05;
-      font-weight: 400;
-      text-transform: uppercase;
-      text-wrap: balance;
-    }
-    .services-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: clamp(17px, 2vw, 20px);
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-note {
+      border-left: 1px solid var(--line-dark);
+      padding-left: 26px;
+      color: rgba(251,247,239,.64);
+      font-size: 14px;
       line-height: 1.65;
-      max-width: 780px;
     }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-      padding-bottom: clamp(82px, 10vw, 132px);
-    }
-    .service {
-      grid-column: span 6;
-      min-height: 320px;
-      padding: 32px;
-      border: 1px solid var(--line);
-      background: rgba(255,253,248,.62);
-      box-shadow: 0 20px 60px rgba(24,34,29,.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
-    }
-    .service:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 26px 70px rgba(24,34,29,.10);
-    }
-    .service.dark {
-      background: var(--obsidian);
-      color: var(--cream);
-      border-color: rgba(217,195,152,.24);
-    }
-    .service::after {
-      content: "";
-      position: absolute;
-      inset: auto -50px -80px auto;
-      width: 210px;
-      height: 210px;
-      border: 1px solid rgba(184,148,85,.18);
-      border-radius: 50%;
-    }
-    .service .num {
-      color: var(--gold);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      letter-spacing: .14em;
-      font-size: 12px;
-    }
-    .service h3 {
-      margin: 26px 0 12px;
-      font-size: clamp(24px, 3vw, 38px);
-      line-height: 1.06;
-      font-weight: 400;
-      letter-spacing: .015em;
-    }
-    .service p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 500px; }
-    .service.dark p { color: rgba(246,239,227,.68); }
-    .service-cta {
-      display: inline-flex;
-      margin-top: 22px;
-      padding: 12px 18px;
-      border: 1px solid rgba(217,195,152,.44);
-      color: var(--champagne);
-      font-size: 12px;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      align-self: flex-start;
-      transition: background .2s var(--ease), color .2s var(--ease);
-    }
-    .service-cta:hover { background: var(--champagne); color: var(--obsidian); }
+    .hero-note strong { display: block; color: var(--gold-soft); margin-bottom: 10px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
 
-    .method {
-      background: var(--deep);
-      color: var(--cream);
+    .intro-strip {
+      background: var(--green-950);
+      color: var(--cream-50);
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line-dark); }
+    .intro-item { min-height: 142px; padding: 26px; border-right: 1px solid var(--line-dark); }
+    .intro-item span { display: block; margin-bottom: 28px; color: var(--gold); font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: .12em; }
+    .intro-item strong { display: block; font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+    .intro-item p { margin: 0; color: rgba(251,247,239,.62); font-size: 14px; line-height: 1.55; }
+
+    .section { padding: clamp(82px, 10vw, 128px) 0; }
+    .section-head { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 86px); align-items: end; margin-bottom: 44px; }
+    .section-head h2 { margin: 14px 0 0; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.02; text-transform: uppercase; }
+    .section-head p { margin: 0; max-width: 650px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+
+    .practice-grid { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); background: rgba(255,255,255,.34); }
+    .practice { min-height: 282px; padding: 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; }
+    .practice:last-child { border-right: 0; }
+    .practice span { color: var(--gold); font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: .12em; }
+    .practice h3 { margin: 0 0 12px; font-size: 24px; line-height: 1.15; font-weight: 500; }
+    .practice p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+    .feature {
+      background: var(--green-900);
+      color: var(--cream-50);
       position: relative;
       overflow: hidden;
     }
-    .method::before {
+    .feature::before {
       content: "";
       position: absolute;
       inset: 0;
-      background:
-        linear-gradient(90deg, rgba(217,195,152,.06) 1px, transparent 1px),
-        linear-gradient(0deg, rgba(217,195,152,.05) 1px, transparent 1px),
-        radial-gradient(circle at 12% 25%, rgba(184,148,85,.16), transparent 34vw);
-      background-size: 92px 92px, 92px 92px, auto;
-      opacity: .82;
+      background: linear-gradient(90deg, rgba(217,195,152,.045) 1px, transparent 1px), linear-gradient(0deg, rgba(217,195,152,.035) 1px, transparent 1px);
+      background-size: 92px 92px;
+      opacity: .8;
     }
-    .section-pad { padding: clamp(82px, 10vw, 132px) 0; }
-    .section-head {
+    .feature .container { position: relative; z-index: 1; }
+    .feature-card {
       display: grid;
-      grid-template-columns: .86fr 1.14fr;
-      gap: clamp(26px, 5vw, 68px);
+      grid-template-columns: .95fr 1.05fr;
+      gap: clamp(34px, 6vw, 86px);
       align-items: center;
-      margin-bottom: 42px;
-      position: relative;
-      z-index: 1;
+      border: 1px solid var(--line-dark);
+      padding: clamp(34px, 6vw, 68px);
+      background: rgba(251,247,239,.04);
     }
-    .section-head h2 {
-      margin: 14px 0 0;
-      font-size: clamp(32px, 4.5vw, 60px);
-      line-height: 1.05;
-      font-weight: 400;
-      text-transform: uppercase;
-      text-wrap: balance;
-    }
-    .section-head p { margin: 0; color: rgba(246,239,227,.68); font-size: clamp(17px, 2vw, 20px); line-height: 1.65; max-width: 660px; }
-    .method-map {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1px solid rgba(217,195,152,.42);
-      background: rgba(246,239,227,.045);
-    }
-    .method-step { min-height: 280px; padding: 28px; border-right: 1px solid rgba(217,195,152,.30); display: flex; flex-direction: column; justify-content: space-between; }
-    .method-step:last-child { border-right: 0; }
-    .method-step .top { display: flex; justify-content: space-between; color: rgba(217,195,152,.72); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
-    .method-step h3 { margin: 38px 0 12px; font-size: 25px; line-height: 1.12; font-weight: 400; }
-    .method-step p { margin: 0; color: rgba(246,239,227,.64); font-size: 14px; line-height: 1.65; }
+    .feature-card h2 { margin: 16px 0 0; font-size: clamp(36px, 5.4vw, 68px); line-height: 1.02; text-transform: uppercase; }
+    .feature-card p { color: rgba(251,247,239,.68); font-size: 17px; line-height: 1.68; }
+    .feature-list { display: grid; gap: 0; }
+    .feature-line { padding: 22px 0; border-top: 1px solid var(--line-dark); }
+    .feature-line:last-child { border-bottom: 1px solid var(--line-dark); }
+    .feature-line strong { display: block; margin-bottom: 7px; font-size: 17px; }
+    .feature-line span { display: block; color: rgba(251,247,239,.62); font-size: 14px; line-height: 1.55; }
 
-    .institutional {
-      background: linear-gradient(180deg, var(--paper), #efe5d4);
-    }
-    .institutional-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(28px, 6vw, 78px);
-      align-items: stretch;
-    }
-    .institutional-panel {
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, #fffdf8, #f8f0e3);
-      padding: clamp(32px, 5vw, 54px);
-      box-shadow: var(--shadow);
-      min-height: 420px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .institutional-panel.dark { background: var(--obsidian); color: var(--cream); border-color: rgba(217,195,152,.28); }
-    .institutional-panel img { width: 100px; margin-bottom: 30px; }
-    .institutional-panel h2 { margin: 14px 0 0; font-size: clamp(34px, 5vw, 66px); line-height: 1.02; font-weight: 400; text-transform: uppercase; }
-    .institutional-panel p { color: var(--muted); font-size: 16px; line-height: 1.72; max-width: 560px; }
-    .institutional-panel.dark p { color: rgba(246,239,227,.68); }
-    .contact-lines { display: grid; gap: 0; margin-top: 22px; }
-    .contact-line { display: grid; gap: 6px; padding: 19px 0; border-top: 1px solid var(--line-dark); }
-    .contact-line span { color: rgba(217,195,152,.72); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
-    .contact-line a { color: var(--cream); font-size: clamp(19px, 2.4vw, 28px); }
-    .contact-line a:hover { color: var(--champagne); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(34px, 6vw, 86px); align-items: start; }
+    .contact-panel { border: 1px solid var(--line); background: #fffaf1; padding: clamp(30px, 5vw, 52px); }
+    .contact-panel img { width: 76px; margin-bottom: 34px; }
+    .contact-panel h2 { margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.05; text-transform: uppercase; }
+    .contact-panel p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+    .contact-list { border-top: 1px solid var(--line); }
+    .contact-line { display: grid; grid-template-columns: 160px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .contact-line span { color: var(--gold); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+    .contact-line a { font-size: clamp(20px, 2.5vw, 30px); color: var(--ink); }
+    .contact-line a:hover { color: var(--gold); }
 
-    footer {
-      background: var(--deep);
-      border-top: 1px solid var(--line-dark);
-      color: rgba(246,239,227,.52);
-      padding: 30px 0;
-      font-size: 12px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-    .footer-inner { display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
-
-    .back-to-top {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 90;
-      width: 46px;
-      height: 46px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(217,195,152,.44);
-      background: rgba(17,23,19,.82);
-      color: var(--champagne);
-      backdrop-filter: blur(14px);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .2s, transform .2s, background .2s;
-      cursor: pointer;
-    }
+    footer { background: var(--green-950); color: rgba(251,247,239,.50); border-top: 1px solid var(--line-dark); padding: 28px 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 44px; height: 44px; border: 1px solid rgba(217,195,152,.40); background: rgba(13,19,15,.86); color: var(--gold-soft); opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; cursor: pointer; }
     .back-to-top.visible { opacity: 1; transform: translateY(0); }
-    .back-to-top:hover { background: var(--champagne); color: var(--obsidian); }
 
     @media (max-width: 980px) {
       .nav-inner { grid-template-columns: 1fr auto; height: 68px; }
       .nav-links { display: none; }
-      .nav-brand img { height: 34px; }
-      .nav-toggle { display: inline-flex; }
-      .hero { padding-top: 118px; }
-      .hero-grid, .services-head, .services-grid, .section-head, .institutional-grid { grid-template-columns: 1fr; }
-      .hero-card { justify-self: start; max-width: 100%; }
-      .positioning-grid, .method-map { grid-template-columns: 1fr 1fr; }
-      .positioning-cell:nth-child(2) { border-right: 0; }
-      .positioning-cell:nth-child(-n+2) { border-bottom: 1px solid rgba(217,195,152,.22); }
-      .method-step:nth-child(2) { border-right: 0; }
-      .method-step:nth-child(-n+2) { border-bottom: 1px solid rgba(217,195,152,.30); }
-      .service { grid-column: span 12; min-height: auto; }
-      .nav-links.open {
-        display: flex;
-        position: absolute;
-        top: 68px;
-        left: 0;
-        right: 0;
-        background: rgba(17,23,19,.96);
-        padding: 18px 24px;
-        gap: 18px;
-        flex-direction: column;
-        border-bottom: 1px solid rgba(217,195,152,.22);
-      }
+      .nav-action { display: none; }
+      .nav-toggle { display: inline-flex; justify-self: end; }
+      .nav-links.open { display: flex; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: flex-start; background: rgba(13,19,15,.97); border-bottom: 1px solid var(--line-dark); padding: 20px 24px; }
+      .hero-layout, .section-head, .feature-card, .contact-grid { grid-template-columns: 1fr; }
+      .hero { min-height: auto; padding-bottom: 70px; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .intro-item { border-bottom: 1px solid var(--line-dark); }
+      .intro-item:last-child { border-bottom: 0; }
+      .practice-grid { grid-template-columns: 1fr 1fr; }
+      .practice:nth-child(2) { border-right: 0; }
+      .practice:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
     }
     @media (max-width: 640px) {
       .container { width: min(100% - 30px, var(--max)); }
-      .nav-action { display: none; }
-      .nav-inner { grid-template-columns: 1fr; }
-      .service, .positioning-cell, .method-step, .institutional-panel { padding: 24px; }
-      .positioning-grid, .method-map { grid-template-columns: 1fr; }
-      .positioning-cell, .method-step { border-right: 0; border-bottom: 1px solid rgba(217,195,152,.26); }
-      .positioning-cell:last-child, .method-step:last-child { border-bottom: 0; }
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .btn, .service, .service-cta, .back-to-top { transition: transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease); }
-      .service:hover { transform: translateY(-2px); box-shadow: 0 26px 70px rgba(24,34,29,.10); }
+      .hero h1 { font-size: clamp(38px, 12vw, 54px); }
+      .hero-mark { width: 78px; }
+      .practice-grid { grid-template-columns: 1fr; }
+      .practice { border-right: 0; border-bottom: 1px solid var(--line); min-height: auto; }
+      .practice:last-child { border-bottom: 0; }
+      .contact-line { grid-template-columns: 1fr; gap: 8px; }
     }
   </style>
 </head>
 <body>
-  <a href="#top" class="skip-link">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
   <header class="nav" aria-label="Navegação principal">
     <div class="container nav-inner">
-      <a href="#top" class="nav-brand" aria-label="AETHELRED">
-        <img src="assets/aethelred_full_transparent.png" alt="AETHELRED" />
+      <a href="/" class="nav-brand brand-lockup" aria-label="AETHELRED Partners">
+        <img src="assets/aethelred_monogram_transparent.png" alt="" aria-hidden="true" />
+        <span class="brand-word"><strong>AETHELRED</strong><span>Partners</span></span>
       </a>
-      <nav class="nav-links" id="navLinks" aria-label="Serviços">
-        <a href="#consultoria">Consultoria</a>
-        <a href="#financeiro">Assessoria financeira</a>
-        <a href="#intermediacao">Intermediação</a>
-        <a href="/export/">Exportação</a>
-        <a href="#metodo">Método</a>
+      <nav class="nav-links" id="navLinks" aria-label="Seções do site">
+        <a href="#atuacao">Atuação</a>
+        <a href="#operacoes">Operações</a>
+        <a href="/export/">Export</a>
+        <a href="#contato">Contato</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <div class="nav-action"><a href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Iniciar contato</a></div>
+      <div class="nav-action"><a href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Contato</a></div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
+  <main id="conteudo">
+    <section class="hero" id="top">
+      <div class="container hero-layout">
         <div>
           <img class="hero-mark" src="assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
           <div class="eyebrow">AETHELRED Partners</div>
-          <h1 class="serif">Holding comercial & operações internacionais</h1>
-          <p class="hero-lead">Consultoria, intermediação de negócios e comércio internacional com critério, documentação e clareza de execução.</p>
+          <h1 class="serif">Holding comercial.</h1>
+          <p class="hero-lead">Consultoria, intermediação de negócios e operações internacionais conduzidas com critério, discrição e clareza documental.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED&body=Ol%C3%A1%2C%20AETHELRED.%0A%0AResumo%20da%20demanda%3A%0AFrente%20de%20interesse%3A%0AEmpresa%2Fcontraparte%3A%0AObjetivo%3A%0APrazo%3A">Falar com a holding</a>
-            <a class="btn btn-outline" href="#servicos">Ver frentes de atuação</a>
+            <a class="btn btn-primary" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Iniciar contato</a>
+            <a class="btn btn-outline" href="/export/">AETHELRED Export</a>
           </div>
         </div>
-        <aside class="hero-card" aria-label="Critérios da AETHELRED">
-          <div class="hero-card-title">Critério antes de execução</div>
-          <div class="hero-signal"><strong>Negócios</strong><span>Estruturação de oportunidades e intermediação responsável.</span></div>
-          <div class="hero-signal"><strong>Exportação</strong><span>Demanda, fornecedor, documentação e validação comercial.</span></div>
-          <div class="hero-signal"><strong>Contato oficial</strong><span>Canais claros para iniciar conversas com seriedade.</span></div>
+        <aside class="hero-note" aria-label="Posicionamento">
+          <strong>Posicionamento</strong>
+          A AETHELRED atua em oportunidades que exigem organização comercial, validação mínima da contraparte e comunicação institucional entre compradores, parceiros e estruturas operacionais.
         </aside>
       </div>
     </section>
 
-    <section class="positioning" aria-label="Posicionamento institucional">
-      <div class="container positioning-grid">
-        <div class="positioning-cell"><span>01</span><strong>Estrutura comercial</strong><p>Organização de oportunidades, documentos e próximos passos para reduzir ruído entre as partes.</p></div>
-        <div class="positioning-cell"><span>02</span><strong>Intermediação responsável</strong><p>Atuação com clareza de papéis, preservação de reputação e comunicação institucional.</p></div>
-        <div class="positioning-cell"><span>03</span><strong>Operações internacionais</strong><p>Conexão entre demanda, fornecedores, validação documental e negociação.</p></div>
+    <section class="intro-strip" aria-label="Pilares institucionais">
+      <div class="container intro-grid">
+        <div class="intro-item"><span>01</span><strong>Estrutura</strong><p>Contexto, papéis, documentos e próximos passos antes de avançar.</p></div>
+        <div class="intro-item"><span>02</span><strong>Intermediação</strong><p>Comunicação objetiva entre partes com interesses comerciais relevantes.</p></div>
+        <div class="intro-item"><span>03</span><strong>Execução</strong><p>Encaminhamento apenas quando a oportunidade apresenta base real.</p></div>
       </div>
     </section>
 
-    <section id="servicos" class="services">
-      <div class="container">
-        <div class="services-head">
-          <div class="eyebrow">Serviços</div>
-          <h2 class="serif">Frentes de atuação</h2>
-          <p>A AETHELRED opera como plataforma comercial e institucional em frentes complementares. Cada demanda entra por um filtro de contexto, documentação e viabilidade antes de virar operação.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service" id="consultoria">
-            <div>
-              <div class="num">01</div>
-              <h3 class="serif">Consultoria</h3>
-              <p>Estruturação de oportunidades, análise preliminar de viabilidade, organização de contexto e apoio à tomada de decisão em negociações comerciais.</p>
-            </div>
-            <a class="service-cta" href="mailto:contato@aethelred.com.br?subject=Consultoria%20-%20AETHELRED">Solicitar consultoria</a>
-          </article>
-          <article class="service dark" id="financeiro">
-            <div>
-              <div class="num">02</div>
-              <h3 class="serif">Assessoria financeira</h3>
-              <p>Apoio na organização de dados financeiros, entendimento de estrutura de pagamento, documentação de suporte e alinhamento preliminar com as partes envolvidas.</p>
-            </div>
-            <a class="service-cta" href="mailto:contato@aethelred.com.br?subject=Assessoria%20financeira%20-%20AETHELRED">Falar com assessoria</a>
-          </article>
-          <article class="service" id="intermediacao">
-            <div>
-              <div class="num">03</div>
-              <h3 class="serif">Intermediação de negócios</h3>
-              <p>Ponte institucional entre compradores, fornecedores, parceiros e representantes, com clareza de papéis, canais oficiais e sequência objetiva de alinhamento.</p>
-            </div>
-            <a class="service-cta" href="mailto:contato@aethelred.com.br?subject=Intermedia%C3%A7%C3%A3o%20de%20neg%C3%B3cios%20-%20AETHELRED">Iniciar intermediação</a>
-          </article>
-          <article class="service dark" id="exportacao">
-            <div>
-              <div class="num">04</div>
-              <h3 class="serif">Exportação e importação</h3>
-              <p>Estruturação comercial para exportação/importação, com foco atual em proteína animal, commodities, compradores internacionais e validação de LOIs.</p>
-            </div>
-            <a class="service-cta" href="/export/">Acessar AETHELRED Export</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="metodo" class="method section-pad">
+    <section class="section" id="atuacao">
       <div class="container">
         <div class="section-head">
-          <div><div class="eyebrow">Método</div><h2 class="serif">Como a AETHELRED conduz uma oportunidade</h2></div>
-          <p>O processo começa com contexto e termina apenas quando existe caminho real de execução. A holding não substitui análise jurídica, financeira ou operacional específica; ela organiza a mesa para que a decisão seja tomada com mais clareza.</p>
+          <div><div class="eyebrow">Atuação</div><h2 class="serif">Frentes principais</h2></div>
+          <p>Uma holding enxuta para organizar oportunidades, preservar reputação e separar intenção de operação conduzível.</p>
         </div>
-        <div class="method-map">
-          <div class="method-step"><div class="top"><span>Etapa</span><span>01</span></div><div><h3 class="serif">Contexto</h3><p>Entendimento da demanda, partes envolvidas, objetivo econômico, urgência e documentação disponível.</p></div></div>
-          <div class="method-step"><div class="top"><span>Etapa</span><span>02</span></div><div><h3 class="serif">Filtro</h3><p>Checagem preliminar de seriedade, autoridade, canal oficial, coerência documental e viabilidade de avanço.</p></div></div>
-          <div class="method-step"><div class="top"><span>Etapa</span><span>03</span></div><div><h3 class="serif">Estrutura</h3><p>Organização dos próximos passos, papéis, mensagens, documentos e contraparte adequada para a operação.</p></div></div>
-          <div class="method-step"><div class="top"><span>Etapa</span><span>04</span></div><div><h3 class="serif">Execução</h3><p>Encaminhamento para negociação, fornecedor, parceiro ou especialista, conforme a natureza da demanda.</p></div></div>
+        <div class="practice-grid">
+          <article class="practice"><span>01</span><div><h3>Consultoria</h3><p>Estruturação comercial, análise preliminar de viabilidade e organização de contexto para tomada de decisão.</p></div></article>
+          <article class="practice"><span>02</span><div><h3>Assessoria financeira</h3><p>Apoio na leitura da estrutura de pagamento, documentação de suporte e alinhamento entre partes.</p></div></article>
+          <article class="practice"><span>03</span><div><h3>Intermediação</h3><p>Ponte institucional entre compradores, fornecedores, parceiros e representantes autorizados.</p></div></article>
+          <article class="practice"><span>04</span><div><h3>Comércio internacional</h3><p>Demandas de exportação/importação com foco em validação documental, comprador e execução real.</p></div></article>
         </div>
       </div>
     </section>
 
-    <section id="contato" class="institutional section-pad">
-      <div class="container institutional-grid">
-        <div class="institutional-panel">
+    <section class="section feature" id="operacoes">
+      <div class="container">
+        <div class="feature-card">
           <div>
-            <img src="assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
-            <div class="eyebrow">Institucional</div>
-            <h2 class="serif">AETHELRED Partners LTDA</h2>
-            <p>Holding comercial para consultoria, assessoria financeira, intermediação de negócios e operações internacionais. Estrutura enxuta, comunicação objetiva e foco em oportunidades que justifiquem avanço profissional.</p>
+            <div class="eyebrow">Método</div>
+            <h2 class="serif">Antes de executar, validar.</h2>
+            <p>O trabalho começa quando existe uma oportunidade concreta, mas ainda falta organizar a mesa: quem compra, quem representa, quais documentos existem e qual caminho comercial faz sentido.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="/export/">Ver vertical Export</a><a class="btn btn-outline" href="#contato">Falar com a holding</a></div>
           </div>
-          <a class="btn btn-primary" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Iniciar contato institucional</a>
+          <div class="feature-list">
+            <div class="feature-line"><strong>Contexto</strong><span>Produto, objetivo, contraparte, urgência e documentação disponível.</span></div>
+            <div class="feature-line"><strong>Filtro</strong><span>Autoridade, canal oficial, coerência documental e seriedade comercial.</span></div>
+            <div class="feature-line"><strong>Estrutura</strong><span>Mensagem, papéis, próximos passos e encaminhamento adequado.</span></div>
+          </div>
         </div>
-        <div class="institutional-panel dark">
-          <div>
-            <div class="eyebrow">Canais oficiais</div>
-            <h2 class="serif">Contato</h2>
-            <p>Envie uma descrição objetiva da demanda, contraparte, documentos existentes e prazo esperado. Demandas de exportação devem seguir pela página AETHELRED Export.</p>
-            <div class="contact-lines">
-              <div class="contact-line"><span>Institucional</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></div>
-              <div class="contact-line"><span>Comercial</span><a href="mailto:comercial@aethelred.com.br">comercial@aethelred.com.br</a></div>
-              <div class="contact-line"><span>Export</span><a href="/export/">Acessar AETHELRED Export</a></div>
-            </div>
-          </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-panel">
+          <img src="assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
+          <div class="eyebrow">Institucional</div>
+          <h2 class="serif">AETHELRED Partners LTDA</h2>
+          <p>Para iniciar uma conversa, envie o contexto da demanda, as partes envolvidas, documentos disponíveis e o objetivo comercial pretendido.</p>
+          <a class="btn btn-dark" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Enviar contexto</a>
+        </div>
+        <div class="contact-list" aria-label="Canais oficiais">
+          <div class="contact-line"><span>Institucional</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></div>
+          <div class="contact-line"><span>Comercial</span><a href="mailto:comercial@aethelred.com.br">comercial@aethelred.com.br</a></div>
+          <div class="contact-line"><span>Exportação</span><a href="/export/">Acessar AETHELRED Export</a></div>
         </div>
       </div>
     </section>
@@ -648,12 +365,12 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© AETHELRED</div>
-      <div>AETHELRED Partners · Consultoria · Intermediação · Operações internacionais</div>
+      <div>© AETHELRED Partners</div>
+      <div>Consultoria · Intermediação · Operações internacionais</div>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
 
   <script>
     const toggle = document.getElementById('navToggle');
@@ -663,10 +380,7 @@
       toggle.setAttribute('aria-expanded', String(open));
     });
     const backToTop = document.getElementById('backToTop');
-    const onScroll = () => {
-      if (window.scrollY > 900) backToTop.classList.add('visible');
-      else backToTop.classList.remove('visible');
-    };
+    const onScroll = () => backToTop.classList.toggle('visible', window.scrollY > 720);
     window.addEventListener('scroll', onScroll, { passive: true });
     backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     onScroll();
