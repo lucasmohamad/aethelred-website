@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AETHELRED Export — estruturação comercial, validação documental e intermediação para operações internacionais." />
+  <meta name="description" content="AETHELRED Export — estruturação comercial, validação documental e intermediação internacional para compradores, representantes e fornecedores qualificados." />
   <meta name="theme-color" content="#111713" />
   <title>AETHELRED Export — Estruturação Comercial e Intermediação Internacional</title>
   <style>
@@ -497,6 +497,62 @@
     .side-item h3 { margin: 0 0 12px; font-size: 23px; font-weight: 500; }
     .side-item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
 
+    /* Qualificação comercial */
+    .qualification {
+      background: linear-gradient(180deg, var(--paper), #efe5d4);
+      border-top: 1px solid rgba(184,148,85,.18);
+    }
+    .qualification-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: clamp(28px, 6vw, 78px);
+      align-items: start;
+    }
+    .qualification h2 {
+      margin: 14px 0 0;
+      font-size: clamp(34px, 5.2vw, 68px);
+      line-height: 1.02;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+    .qualification-intro {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.72;
+      max-width: 520px;
+    }
+    .qualification-list { display: grid; gap: 14px; }
+    .qualification-item {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 24px;
+      border-top: 1px solid var(--line);
+      padding: 24px 0;
+    }
+    .qualification-item:last-child { border-bottom: 1px solid var(--line); }
+    .qualification-item .tag {
+      color: var(--old-gold);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding-top: 4px;
+    }
+    .qualification-item h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 500; }
+    .qualification-item p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.68; }
+    .trust-strip {
+      margin-top: 46px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(255,253,248,.48);
+    }
+    .trust-cell { padding: 24px; border-right: 1px solid var(--line); }
+    .trust-cell:last-child { border-right: 0; }
+    .trust-cell strong { display: block; font-size: 14px; margin-bottom: 7px; }
+    .trust-cell span { color: var(--muted); font-size: 13px; line-height: 1.55; display: block; }
+
     /* Contato */
     .contact { background: var(--obsidian); color: var(--cream); }
     .contact-card {
@@ -574,10 +630,13 @@
       .nav-brand img { height: 40px; }
       .nav-toggle { display: inline-flex; }
       .hero { padding-top: 118px; }
-      .hero-grid, .section-head, .docs-layout, .markets-grid, .contact-card { grid-template-columns: 1fr; }
+      .hero-grid, .section-head, .docs-layout, .markets-grid, .qualification-grid, .contact-card { grid-template-columns: 1fr; }
       .doc-panel { position: relative; top: auto; }
       .scope-card.large, .scope-card.small { grid-column: span 12; }
       .process-map { grid-template-columns: 1fr 1fr; }
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+      .trust-cell:last-child { border-bottom: 0; }
       .process-step:nth-child(2) { border-right: 0; }
       .process-step:nth-child(-n+2) { border-bottom: 1px solid rgba(217,195,152,.34); }
       .nav-links.open { display: flex; position: absolute; top: 68px; left: 0; right: 0; background: rgba(17,23,19,.96); padding: 18px 24px; gap: 18px; flex-direction: column; border-bottom: 1px solid rgba(217,195,152,.22); }
@@ -588,6 +647,7 @@
       .nav-inner { grid-template-columns: 1fr; }
       .hero-card, .scope-card, .map-card, .side-item, .doc-panel, .contact-card { padding: 24px; }
       .process-map { grid-template-columns: 1fr; }
+      .qualification-item { grid-template-columns: 1fr; gap: 10px; }
       .process-step { border-right: 0; border-bottom: 1px solid rgba(217,195,152,.34); min-height: auto; }
       .process-step:last-child { border-bottom: 0; }
       .hero-foot { display: none; }
@@ -612,6 +672,7 @@
         <a href="#processo">Processo</a>
         <a href="#documentos">Documentos</a>
         <a href="#mercados">Mercados</a>
+        <a href="#qualificacao">Qualificação</a>
         <a href="#contato">Contato</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
@@ -624,38 +685,38 @@
       <div class="container hero-grid">
         <div>
           <img class="hero-mark" src="../assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
-          <div class="eyebrow">Comércio internacional · Estruturação comercial</div>
+          <div class="eyebrow">Exportação · Importação · Intermediação comercial</div>
           <h1 class="serif">AETHELRED Export</h1>
-          <p class="hero-lead">Estruturação comercial, validação documental e intermediação para operações internacionais que exigem seriedade, acesso e execução.</p>
+          <p class="hero-lead">Estruturamos o caminho entre demanda internacional, fornecedores, documentação e negociação — com validação antes de preço, promessa ou execução.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:contato@aethelred.com.br">Enviar demanda comercial</a>
+            <a class="btn btn-primary" href="mailto:export@aethelred.com.br?subject=Demanda%20comercial%20-%20AETHELRED%20Export&body=Ol%C3%A1%2C%20AETHELRED%20Export.%0A%0AResumo%20da%20demanda%3A%0AProduto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%2Fempresa%3A%0ARepresentante%20autorizado%3A%0APrazo%20estimado%3A%0A%0AObrigado.">Enviar demanda comercial</a>
             <a class="btn btn-outline" href="#documentos">Requisitos de LOI</a>
           </div>
         </div>
         <aside class="hero-card" aria-label="Pilares de atuação">
-          <div class="hero-card-title">Disciplina operacional</div>
+          <div class="hero-card-title">O que validamos antes de avançar</div>
           <div class="signal-list">
             <div class="signal"><span>01</span><div><strong>Clareza da contraparte</strong><p>Identificação do comprador, autoridade do representante e canais oficiais antes de qualquer avanço operacional.</p></div></div>
             <div class="signal"><span>02</span><div><strong>Validação documental</strong><p>LOI, dados bancários, passaporte e assinaturas compatíveis como filtro de seriedade e proteção das partes.</p></div></div>
-            <div class="signal"><span>03</span><div><strong>Execução conectada às plantas</strong><p>Condução junto a empresas operacionais e parceiros com relação direta com plantas e fornecedores.</p></div></div>
+            <div class="signal"><span>03</span><div><strong>Conexão com execução real</strong><p>Avanço apenas quando há base documental, clareza comercial e possibilidade concreta de atendimento.</p></div></div>
           </div>
         </aside>
       </div>
-      <div class="hero-foot"><div class="container"><span>Brasil · Demanda global</span><span>Alinhamento preliminar sujeito a validação</span></div></div>
+      <div class="hero-foot"><div class="container"><span>Brasil · Demanda global</span><span>Operações sujeitas a validação documental e comercial</span></div></div>
     </section>
 
     <section id="atuacao" class="scope section-pad">
       <div class="container">
         <div class="section-head">
           <div><div class="eyebrow">Atuação</div><h2 class="serif">Onde a AETHELRED entra</h2></div>
-          <p>A AETHELRED atua na interseção entre demanda, fornecedores, documentação e negociação. O objetivo não é gerar volume de conversas; é transformar oportunidades qualificadas em processos comerciais conduzíveis.</p>
+          <p>A AETHELRED atua quando existe uma demanda comercial com potencial real, mas ainda falta estrutura, validação ou acesso para transformar a conversa em processo conduzível.</p>
         </div>
         <div class="scope-grid">
           <article class="scope-card large dark"><div><div class="num">01</div><h3 class="serif">Exportação e acesso operacional</h3></div><p>Conexão com estruturas comerciais, plantas e fornecedores para avaliar capacidade real de atendimento, condições e continuidade da operação.</p></article>
-          <article class="scope-card small"><div><div class="num">02</div><h3 class="serif">Commercial desk</h3></div><p>Organização de demandas, propostas, LOIs, documentos e comunicações entre as partes.</p></article>
+          <article class="scope-card small"><div><div class="num">02</div><h3 class="serif">Mesa comercial</h3></div><p>Organização de demandas, propostas, LOIs, documentos, sequência de comunicação e próximos passos entre as partes.</p></article>
           <article class="scope-card small"><div><div class="num">03</div><h3 class="serif">Ponte com parceiros</h3></div><p>Intermediação com postura institucional, preservando clareza de papéis, responsabilidades e próximos passos.</p></article>
-          <article class="scope-card large"><div><div class="num">04</div><h3 class="serif">Validação antes da execução</h3></div><p>Antes de preço, fee, fornecedor ou negociação final, a oportunidade passa por uma camada de validação documental e comercial para reduzir ruído, especulação e risco.</p></article>
-          <article class="scope-card large dark"><div><div class="num">05</div><h3 class="serif">Proteína animal e commodities</h3></div><p>Foco atual em operações de exportação com proteína animal e demandas internacionais que exigem rastreabilidade comercial, validação de comprador e comunicação direta.</p></article>
+          <article class="scope-card large"><div><div class="num">04</div><h3 class="serif">Validação antes da execução</h3></div><p>Antes de preço, comissão, fornecedor ou negociação final, a oportunidade passa por validação documental e comercial para reduzir ruído, especulação e risco reputacional.</p></article>
+          <article class="scope-card large dark"><div><div class="num">05</div><h3 class="serif">Proteína animal e commodities</h3></div><p>Foco atual em proteína animal, commodities e demandas internacionais que exigem rastreabilidade comercial, comprador validável e comunicação objetiva.</p></article>
         </div>
       </div>
     </section>
@@ -664,13 +725,13 @@
       <div class="container">
         <div class="section-head">
           <div><div class="eyebrow">Processo</div><h2 class="serif">Menos ruído. Mais validação.</h2></div>
-          <p>Operações internacionais sérias precisam de uma cadência objetiva. AETHELRED trabalha com etapas claras para evitar dispersão, promessas vagas e compradores sem lastro documental.</p>
+          <p>Operações internacionais falham quando avançam rápido demais sem validação. A AETHELRED organiza a cadência para separar oportunidade real de ruído comercial.</p>
         </div>
         <div class="process-map">
           <div class="process-step"><div class="top"><span>Etapa</span><span>01</span></div><div><h3 class="serif">Contato direto</h3><p>Alinhamento com o contato-chave para entender comprador, demanda, produto, destino e caminho operacional.</p></div></div>
           <div class="process-step"><div class="top"><span>Etapa</span><span>02</span></div><div><h3 class="serif">Nova LOI</h3><p>Solicitação de LOI emitida para a empresa operacional ligada às plantas, dentro do grupo de atuação da AETHELRED.</p></div></div>
           <div class="process-step"><div class="top"><span>Etapa</span><span>03</span></div><div><h3 class="serif">Validação</h3><p>Revisão de autoridade, assinatura, passaporte, dados bancários e canais oficiais da contraparte.</p></div></div>
-          <div class="process-step"><div class="top"><span>Etapa</span><span>04</span></div><div><h3 class="serif">Estruturação</h3><p>Somente após validação, avanço para preço, fornecedor, fee, termos comerciais e execução.</p></div></div>
+          <div class="process-step"><div class="top"><span>Etapa</span><span>04</span></div><div><h3 class="serif">Estruturação</h3><p>Somente após validação, avanço para preço, fornecedor, comissão, termos comerciais e execução.</p></div></div>
         </div>
       </div>
     </section>
@@ -681,13 +742,13 @@
           <img src="../assets/aethelred_monogram_transparent.png" alt="AETHELRED mark" />
           <div class="eyebrow">Padrão documental</div>
           <h2 class="serif">LOI com base real</h2>
-          <p>Uma LOI só cria valor quando permite validar a contraparte, o representante, a demanda e a capacidade de seguir com uma negociação objetiva.</p>
+          <p>A LOI precisa permitir validação real da contraparte. Documento genérico, incompleto ou emitido para a entidade errada atrasa a operação e aumenta risco para todos.</p>
         </aside>
         <div class="requirements">
-          <div class="req"><div class="req-index">01</div><div><h3>Comprador e autoridade</h3><p>Identificação clara do comprador, representante autorizado, função, poderes e canal oficial de comunicação.</p></div></div>
+          <div class="req"><div class="req-index">01</div><div><h3>Comprador e autoridade</h3><p>Identificação do comprador final ou trading, representante autorizado, função, poderes e canal oficial de comunicação.</p></div></div>
           <div class="req"><div class="req-index">02</div><div><h3>Produto, quantidade e destino</h3><p>Descrição do produto demandado, volume indicativo, destino, frequência esperada e termos comerciais preliminares.</p></div></div>
           <div class="req"><div class="req-index">03</div><div><h3>Passaporte e assinatura</h3><p>Apresentação do passaporte do representante autorizado, com assinatura compatível com a assinatura constante na LOI.</p></div></div>
-          <div class="req"><div class="req-index">04</div><div><h3>Dados bancários</h3><p>Dados bancários da entidade responsável pelo pagamento, permitindo validação mínima da estrutura financeira da operação.</p></div></div>
+          <div class="req"><div class="req-index">04</div><div><h3>Dados bancários</h3><p>Dados bancários da entidade responsável pelo pagamento, permitindo validação mínima da estrutura financeira e seriedade da operação.</p></div></div>
           <div class="req"><div class="req-index">05</div><div><h3>Emissão correta</h3><p>LOI emitida para a empresa operacional diretamente ligada às plantas, no grupo de atuação em que a AETHELRED participa.</p></div></div>
         </div>
       </div>
@@ -710,14 +771,38 @@
       </div>
     </section>
 
+    <section id="qualificacao" class="qualification section-pad">
+      <div class="container">
+        <div class="qualification-grid">
+          <div>
+            <div class="eyebrow">Qualificação</div>
+            <h2 class="serif">Antes de avançar, precisamos saber com quem estamos falando</h2>
+            <p class="qualification-intro">A AETHELRED não atua como vitrine aberta de fornecedores. O trabalho começa quando há contraparte identificável, demanda objetiva e documentação mínima para proteger reputação, tempo e execução.</p>
+          </div>
+          <div>
+            <div class="qualification-list">
+              <div class="qualification-item"><div class="tag">Comprador</div><div><h3>Demanda com lastro</h3><p>Produto, volume, destino, frequência, entidade compradora e responsável pelo pagamento precisam estar claros antes de acionar estruturas operacionais.</p></div></div>
+              <div class="qualification-item"><div class="tag">Representante</div><div><h3>Autoridade verificável</h3><p>Quem fala pela operação deve conseguir demonstrar vínculo, mandato, assinatura compatível e canal oficial de comunicação.</p></div></div>
+              <div class="qualification-item"><div class="tag">Fornecedor</div><div><h3>Contato protegido</h3><p>O acesso a plantas, fornecedores e parceiros só avança quando a demanda passa por filtro suficiente para evitar especulação e desgaste comercial.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="trust-strip" aria-label="Critérios comerciais">
+          <div class="trust-cell"><strong>Sem promessa antecipada</strong><span>Preço, capacidade e termos dependem de validação documental e disponibilidade real.</span></div>
+          <div class="trust-cell"><strong>Comunicação institucional</strong><span>Documentos e mensagens preparados para reduzir ruído entre compradores, representantes e estruturas operacionais.</span></div>
+          <div class="trust-cell"><strong>Filtro de seriedade</strong><span>O objetivo é preservar tempo, reputação e foco em operações com possibilidade concreta de avanço.</span></div>
+        </div>
+      </div>
+    </section>
+
     <section id="contato" class="contact section-pad">
       <div class="container">
         <div class="contact-card">
           <div>
             <div class="eyebrow">Contato institucional</div>
             <h2 class="serif">Envie sua demanda</h2>
-            <p>Para LOIs, documentos, demandas comerciais ou alinhamento inicial, entre em contato pelos canais oficiais da AETHELRED Export.</p>
-            <div class="hero-actions"><a class="btn btn-primary" href="mailto:contato@aethelred.com.br">Contato comercial</a><a class="btn btn-outline" href="mailto:export@aethelred.com.br">Export desk</a></div>
+            <p>Envie uma demanda objetiva com produto, quantidade, destino, empresa compradora, representante autorizado e documentos disponíveis. Quanto mais clara a entrada, mais rápido o filtro comercial.</p>
+            <div class="hero-actions"><a class="btn btn-primary" href="mailto:contato@aethelred.com.br?subject=Contato%20comercial%20-%20AETHELRED">Contato comercial</a><a class="btn btn-outline" href="mailto:export@aethelred.com.br?subject=Demanda%20Export%20-%20AETHELRED&body=Produto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%3A%0ARepresentante%3A%0ADocumentos%20dispon%C3%ADveis%3A">Export desk</a></div>
           </div>
           <div class="contact-links">
             <div class="contact-link"><span>Comercial</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></div>
