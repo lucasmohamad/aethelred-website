@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AETHELRED — consultoria, assessoria financeira, intermediação de negócios e exportação/importação." />
+  <meta name="description" content="AETHELRED Partners — holding comercial para consultoria, assessoria financeira, intermediação de negócios e operações internacionais com validação documental." />
   <meta name="theme-color" content="#111713" />
-  <title>AETHELRED — Consultoria, Assessoria Financeira, Intermediação e Comércio Internacional</title>
+  <title>AETHELRED Partners — Holding Comercial, Consultoria e Operações Internacionais</title>
   <style>
     :root {
       --obsidian: #111713;
@@ -222,6 +222,51 @@
     .btn-outline { color: var(--cream); border-color: rgba(217,195,152,.46); }
     .btn-outline:hover { background: rgba(217,195,152,.10); border-color: var(--champagne); }
 
+    .hero-card {
+      border: 1px solid var(--line-dark);
+      background: linear-gradient(180deg, rgba(246,239,227,.08), rgba(246,239,227,.035));
+      backdrop-filter: blur(14px);
+      padding: 30px;
+      box-shadow: 0 40px 100px rgba(0,0,0,.22);
+      max-width: 460px;
+      justify-self: end;
+    }
+    .hero-card-title {
+      color: var(--champagne);
+      font-size: 12px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+    .hero-signal { padding: 17px 0; border-top: 1px solid rgba(217,195,152,.18); }
+    .hero-signal:first-of-type { border-top: 0; padding-top: 0; }
+    .hero-signal strong { display: block; color: var(--cream); font-size: 15px; margin-bottom: 5px; }
+    .hero-signal span { display: block; color: rgba(246,239,227,.66); font-size: 14px; line-height: 1.55; }
+
+    .positioning {
+      margin-top: -1px;
+      background: var(--obsidian);
+      color: var(--cream);
+      border-top: 1px solid rgba(217,195,152,.18);
+      border-bottom: 1px solid rgba(217,195,152,.18);
+    }
+    .positioning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-left: 1px solid rgba(217,195,152,.22);
+      border-right: 1px solid rgba(217,195,152,.22);
+    }
+    .positioning-cell {
+      min-height: 146px;
+      padding: 28px;
+      border-right: 1px solid rgba(217,195,152,.22);
+    }
+    .positioning-cell:last-child { border-right: 0; }
+    .positioning-cell span { color: var(--gold); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; letter-spacing: .14em; }
+    .positioning-cell strong { display: block; margin: 20px 0 8px; font-size: 18px; font-weight: 500; }
+    .positioning-cell p { margin: 0; color: rgba(246,239,227,.65); font-size: 14px; line-height: 1.6; }
+
     .services {
       background: var(--paper);
     }
@@ -310,6 +355,86 @@
     }
     .service-cta:hover { background: var(--champagne); color: var(--obsidian); }
 
+    .method {
+      background: var(--deep);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .method::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(217,195,152,.06) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(217,195,152,.05) 1px, transparent 1px),
+        radial-gradient(circle at 12% 25%, rgba(184,148,85,.16), transparent 34vw);
+      background-size: 92px 92px, 92px 92px, auto;
+      opacity: .82;
+    }
+    .section-pad { padding: clamp(82px, 10vw, 132px) 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: .86fr 1.14fr;
+      gap: clamp(26px, 5vw, 68px);
+      align-items: center;
+      margin-bottom: 42px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-head h2 {
+      margin: 14px 0 0;
+      font-size: clamp(32px, 4.5vw, 60px);
+      line-height: 1.05;
+      font-weight: 400;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+    .section-head p { margin: 0; color: rgba(246,239,227,.68); font-size: clamp(17px, 2vw, 20px); line-height: 1.65; max-width: 660px; }
+    .method-map {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid rgba(217,195,152,.42);
+      background: rgba(246,239,227,.045);
+    }
+    .method-step { min-height: 280px; padding: 28px; border-right: 1px solid rgba(217,195,152,.30); display: flex; flex-direction: column; justify-content: space-between; }
+    .method-step:last-child { border-right: 0; }
+    .method-step .top { display: flex; justify-content: space-between; color: rgba(217,195,152,.72); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .method-step h3 { margin: 38px 0 12px; font-size: 25px; line-height: 1.12; font-weight: 400; }
+    .method-step p { margin: 0; color: rgba(246,239,227,.64); font-size: 14px; line-height: 1.65; }
+
+    .institutional {
+      background: linear-gradient(180deg, var(--paper), #efe5d4);
+    }
+    .institutional-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 6vw, 78px);
+      align-items: stretch;
+    }
+    .institutional-panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, #fffdf8, #f8f0e3);
+      padding: clamp(32px, 5vw, 54px);
+      box-shadow: var(--shadow);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .institutional-panel.dark { background: var(--obsidian); color: var(--cream); border-color: rgba(217,195,152,.28); }
+    .institutional-panel img { width: 100px; margin-bottom: 30px; }
+    .institutional-panel h2 { margin: 14px 0 0; font-size: clamp(34px, 5vw, 66px); line-height: 1.02; font-weight: 400; text-transform: uppercase; }
+    .institutional-panel p { color: var(--muted); font-size: 16px; line-height: 1.72; max-width: 560px; }
+    .institutional-panel.dark p { color: rgba(246,239,227,.68); }
+    .contact-lines { display: grid; gap: 0; margin-top: 22px; }
+    .contact-line { display: grid; gap: 6px; padding: 19px 0; border-top: 1px solid var(--line-dark); }
+    .contact-line span { color: rgba(217,195,152,.72); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+    .contact-line a { color: var(--cream); font-size: clamp(19px, 2.4vw, 28px); }
+    .contact-line a:hover { color: var(--champagne); }
+
     footer {
       background: var(--deep);
       border-top: 1px solid var(--line-dark);
@@ -349,7 +474,13 @@
       .nav-brand img { height: 34px; }
       .nav-toggle { display: inline-flex; }
       .hero { padding-top: 118px; }
-      .hero-grid, .services-head, .services-grid { grid-template-columns: 1fr; }
+      .hero-grid, .services-head, .services-grid, .section-head, .institutional-grid { grid-template-columns: 1fr; }
+      .hero-card { justify-self: start; max-width: 100%; }
+      .positioning-grid, .method-map { grid-template-columns: 1fr 1fr; }
+      .positioning-cell:nth-child(2) { border-right: 0; }
+      .positioning-cell:nth-child(-n+2) { border-bottom: 1px solid rgba(217,195,152,.22); }
+      .method-step:nth-child(2) { border-right: 0; }
+      .method-step:nth-child(-n+2) { border-bottom: 1px solid rgba(217,195,152,.30); }
       .service { grid-column: span 12; min-height: auto; }
       .nav-links.open {
         display: flex;
@@ -368,7 +499,10 @@
       .container { width: min(100% - 30px, var(--max)); }
       .nav-action { display: none; }
       .nav-inner { grid-template-columns: 1fr; }
-      .service { padding: 24px; }
+      .service, .positioning-cell, .method-step, .institutional-panel { padding: 24px; }
+      .positioning-grid, .method-map { grid-template-columns: 1fr; }
+      .positioning-cell, .method-step { border-right: 0; border-bottom: 1px solid rgba(217,195,152,.26); }
+      .positioning-cell:last-child, .method-step:last-child { border-bottom: 0; }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -382,16 +516,17 @@
   <header class="nav" aria-label="Navegação principal">
     <div class="container nav-inner">
       <a href="#top" class="nav-brand" aria-label="AETHELRED">
-        <img src="assets/aethelred_export_logo.png" alt="AETHELRED" />
+        <img src="assets/aethelred_full_transparent.png" alt="AETHELRED" />
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Serviços">
         <a href="#consultoria">Consultoria</a>
         <a href="#financeiro">Assessoria financeira</a>
         <a href="#intermediacao">Intermediação</a>
         <a href="/export/">Exportação</a>
+        <a href="#metodo">Método</a>
       </nav>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <div class="nav-action"><a href="mailto:contato@aethelred.com.br">Iniciar contato</a></div>
+      <div class="nav-action"><a href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Iniciar contato</a></div>
     </div>
   </header>
 
@@ -400,14 +535,28 @@
       <div class="container hero-grid">
         <div>
           <img class="hero-mark" src="assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
-          <div class="eyebrow">AETHELRED</div>
-          <h1 class="serif">Holding comercial & operações internacionais</h1>
-          <p class="hero-lead">Grupo dedicado a consultoria, assessoria financeira, intermediação de negócios e exportação/importação, com foco em estruturação profissional e validação documental.</p>
+          <div class="eyebrow">AETHELRED Partners</div>
+          <h1 class="serif">Holding comercial para operações que exigem estrutura</h1>
+          <p class="hero-lead">A AETHELRED organiza negócios, relações comerciais e operações internacionais com uma premissa simples: antes de avançar, é preciso validar contraparte, documentação, papéis e caminho de execução.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:contato@aethelred.com.br">Falar com a holding</a>
-            <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+            <a class="btn btn-primary" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED&body=Ol%C3%A1%2C%20AETHELRED.%0A%0AResumo%20da%20demanda%3A%0AFrente%20de%20interesse%3A%0AEmpresa%2Fcontraparte%3A%0AObjetivo%3A%0APrazo%3A">Falar com a holding</a>
+            <a class="btn btn-outline" href="#servicos">Ver frentes de atuação</a>
           </div>
         </div>
+        <aside class="hero-card" aria-label="Critérios da AETHELRED">
+          <div class="hero-card-title">Critério antes de execução</div>
+          <div class="hero-signal"><strong>Validação documental</strong><span>LOIs, dados, autoridade, papéis e canais oficiais antes de acionar estruturas sensíveis.</span></div>
+          <div class="hero-signal"><strong>Postura institucional</strong><span>Comunicação objetiva para compradores, parceiros, investidores, fornecedores e representantes.</span></div>
+          <div class="hero-signal"><strong>Foco em operações conduzíveis</strong><span>Menos volume de conversas. Mais clareza sobre o que pode avançar com segurança.</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="positioning" aria-label="Posicionamento institucional">
+      <div class="container positioning-grid">
+        <div class="positioning-cell"><span>01</span><strong>Estrutura comercial</strong><p>Organização de oportunidades, documentos e próximos passos para reduzir ruído entre as partes.</p></div>
+        <div class="positioning-cell"><span>02</span><strong>Intermediação responsável</strong><p>Atuação com clareza de papéis, preservação de reputação e comunicação institucional.</p></div>
+        <div class="positioning-cell"><span>03</span><strong>Operações internacionais</strong><p>Conexão entre demanda, fornecedores, validação documental e negociação.</p></div>
       </div>
     </section>
 
@@ -415,42 +564,83 @@
       <div class="container">
         <div class="services-head">
           <div class="eyebrow">Serviços</div>
-          <h2 class="serif">O que a AETHELRED entrega</h2>
-          <p>Cada frente atua com disciplina, documentação e critérios claros. O foco é reduzir ruído e transformar contato em operação.</p>
+          <h2 class="serif">Frentes de atuação</h2>
+          <p>A AETHELRED opera como plataforma comercial e institucional em frentes complementares. Cada demanda entra por um filtro de contexto, documentação e viabilidade antes de virar operação.</p>
         </div>
         <div class="services-grid">
           <article class="service" id="consultoria">
             <div>
               <div class="num">01</div>
               <h3 class="serif">Consultoria</h3>
-              <p>Assessoria estratégica para estruturação comercial, due diligence simplificada, análise de viabilidade e suporte à decisão em negócios internacionais.</p>
+              <p>Estruturação de oportunidades, análise preliminar de viabilidade, organização de contexto e apoio à tomada de decisão em negociações comerciais.</p>
             </div>
-            <a class="service-cta" href="mailto:contato@aethelred.com.br">Solicitar consultoria</a>
+            <a class="service-cta" href="mailto:contato@aethelred.com.br?subject=Consultoria%20-%20AETHELRED">Solicitar consultoria</a>
           </article>
           <article class="service dark" id="financeiro">
             <div>
               <div class="num">02</div>
               <h3 class="serif">Assessoria financeira</h3>
-              <p>Organização de dados bancários, validação mínima da estrutura financeira da operação, alinhamento de pagamento e suporte à conformidade documental.</p>
+              <p>Apoio na organização de dados financeiros, entendimento de estrutura de pagamento, documentação de suporte e alinhamento preliminar com as partes envolvidas.</p>
             </div>
-            <a class="service-cta" href="mailto:contato@aethelred.com.br">Falar com assessoria</a>
+            <a class="service-cta" href="mailto:contato@aethelred.com.br?subject=Assessoria%20financeira%20-%20AETHELRED">Falar com assessoria</a>
           </article>
           <article class="service" id="intermediacao">
             <div>
               <div class="num">03</div>
               <h3 class="serif">Intermediação de negócios</h3>
-              <p>Ponte institucional entre compradores, fornecedores e parceiros. Clareza de papéis, canais oficiais e cadência objetiva de alinhamento.</p>
+              <p>Ponte institucional entre compradores, fornecedores, parceiros e representantes, com clareza de papéis, canais oficiais e sequência objetiva de alinhamento.</p>
             </div>
-            <a class="service-cta" href="mailto:contato@aethelred.com.br">Iniciar intermediação</a>
+            <a class="service-cta" href="mailto:contato@aethelred.com.br?subject=Intermedia%C3%A7%C3%A3o%20de%20neg%C3%B3cios%20-%20AETHELRED">Iniciar intermediação</a>
           </article>
           <article class="service dark" id="exportacao">
             <div>
               <div class="num">04</div>
               <h3 class="serif">Exportação e importação</h3>
-              <p>Conexão com plantas, fornecedores e mercados internacionais. Foco atual em proteína animal e commodities, com rastreabilidade comercial.</p>
+              <p>Estruturação comercial para exportação/importação, com foco atual em proteína animal, commodities, compradores internacionais e validação de LOIs.</p>
             </div>
-            <a class="service-cta" href="/export/">Acessar export desk</a>
+            <a class="service-cta" href="/export/">Acessar AETHELRED Export</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="metodo" class="method section-pad">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Método</div><h2 class="serif">Como a AETHELRED conduz uma oportunidade</h2></div>
+          <p>O processo começa com contexto e termina apenas quando existe caminho real de execução. A holding não substitui análise jurídica, financeira ou operacional específica; ela organiza a mesa para que a decisão seja tomada com mais clareza.</p>
+        </div>
+        <div class="method-map">
+          <div class="method-step"><div class="top"><span>Etapa</span><span>01</span></div><div><h3 class="serif">Contexto</h3><p>Entendimento da demanda, partes envolvidas, objetivo econômico, urgência e documentação disponível.</p></div></div>
+          <div class="method-step"><div class="top"><span>Etapa</span><span>02</span></div><div><h3 class="serif">Filtro</h3><p>Checagem preliminar de seriedade, autoridade, canal oficial, coerência documental e viabilidade de avanço.</p></div></div>
+          <div class="method-step"><div class="top"><span>Etapa</span><span>03</span></div><div><h3 class="serif">Estrutura</h3><p>Organização dos próximos passos, papéis, mensagens, documentos e contraparte adequada para a operação.</p></div></div>
+          <div class="method-step"><div class="top"><span>Etapa</span><span>04</span></div><div><h3 class="serif">Execução</h3><p>Encaminhamento para negociação, fornecedor, parceiro ou especialista, conforme a natureza da demanda.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="institutional section-pad">
+      <div class="container institutional-grid">
+        <div class="institutional-panel">
+          <div>
+            <img src="assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
+            <div class="eyebrow">Institucional</div>
+            <h2 class="serif">AETHELRED Partners LTDA</h2>
+            <p>Holding comercial para consultoria, assessoria financeira, intermediação de negócios e operações internacionais. Estrutura enxuta, comunicação objetiva e foco em oportunidades que justifiquem avanço profissional.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20-%20AETHELRED">Iniciar contato institucional</a>
+        </div>
+        <div class="institutional-panel dark">
+          <div>
+            <div class="eyebrow">Canais oficiais</div>
+            <h2 class="serif">Contato</h2>
+            <p>Envie uma descrição objetiva da demanda, contraparte, documentos existentes e prazo esperado. Demandas de exportação devem seguir pela página AETHELRED Export.</p>
+            <div class="contact-lines">
+              <div class="contact-line"><span>Institucional</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></div>
+              <div class="contact-line"><span>Comercial</span><a href="mailto:comercial@aethelred.com.br">comercial@aethelred.com.br</a></div>
+              <div class="contact-line"><span>Export</span><a href="/export/">Acessar AETHELRED Export</a></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -459,7 +649,7 @@
   <footer>
     <div class="container footer-inner">
       <div>© AETHELRED</div>
-      <div>Consultoria · Assessoria financeira · Intermediação · Exportação</div>
+      <div>AETHELRED Partners · Consultoria · Intermediação · Operações internacionais</div>
     </div>
   </footer>
 
