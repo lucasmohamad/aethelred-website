@@ -4,7 +4,8 @@
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-   Script comum: <script src="/assets/js/site.js" defer></script>
+   Script comum: <script src="/assets/js/site.js?v=AAAAMMDD" defer></script>
+   Ao mudar este arquivo ou o site.js, trocar o ?v= em todas as páginas: a Cloudflare e o navegador guardam a versão antiga por até 4 horas.
 */
 
 :root {

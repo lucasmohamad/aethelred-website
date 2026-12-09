@@ -39,3 +39,5 @@ Fonte: canvas "Aethelred Private — Mockups da Home", página "Manual da marca"
 ## Qualidade
 - Funciona no celular (testar 390 px) e no desktop (1440 px); contraste mínimo 4,5:1; botões e links de verdade (`<a>`, `<button>`), foco visível; respeitar `prefers-reduced-motion`.
 - Visualizar localmente antes de qualquer publicação (servidor estático na raiz do repositório).
+- Ao mudar `base.css` ou `site.js`, trocar o `?v=` desses links em todas as páginas antes de publicar. A Cloudflare e o navegador guardam CSS e JS por até 4 horas; sem isso, a página nova abre com o visual antigo.
+- A Cloudflare reescreve os e-mails do HTML (Email Obfuscation) e injeta um script para decodificá-los; é esperado que o HTML no ar seja diferente do arquivo local por isso.
