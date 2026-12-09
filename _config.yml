@@ -1,0 +1,6 @@
+# GitHub Pages: arquivos que não devem ser publicados no site.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - .claude
+  - _archive

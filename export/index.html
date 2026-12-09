@@ -1,298 +1,233 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AETHELRED Export — estruturação comercial e validação documental para demandas internacionais." />
-  <meta name="theme-color" content="#0d130f" />
-  <title>AETHELRED Export — Operações Internacionais</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aethelred Export — Operações internacionais com filtro comercial</title>
+  <meta name="description" content="Aethelred Export: estruturação comercial e validação documental para operações internacionais de exportação e importação.">
+  <meta name="theme-color" content="#F5F1E8">
+  <link rel="canonical" href="https://aethelred.com.br/export/">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Aethelred Partners">
+  <meta property="og:title" content="Aethelred Export — Operações internacionais com filtro comercial">
+  <meta property="og:description" content="Estruturação comercial e validação documental para operações internacionais.">
+  <meta property="og:url" content="https://aethelred.com.br/export/">
+  <meta property="og:image" content="https://aethelred.com.br/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/css/base.css">
   <style>
-    :root {
-      --green-950: #0d130f;
-      --green-900: #121a15;
-      --green-800: #1d2a22;
-      --cream-50: #fbf7ef;
-      --cream-100: #f3eadb;
-      --cream-200: #e1cfaa;
-      --gold: #b89455;
-      --gold-soft: #d9c398;
-      --ink: #18221d;
-      --muted: #70695e;
-      --line: rgba(184,148,85,.24);
-      --line-dark: rgba(217,195,152,.24);
-      --max: 1180px;
-      --ease: cubic-bezier(.2,.7,.2,1);
-    }
+    /* Aethelred Export — só o que é desta página. O comum fica em /assets/css/base.css. */
+    .abertura h1 { max-width: 11em; }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream-50); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
-    a { color: inherit; text-decoration: none; }
-    img { display: block; max-width: 100%; }
-    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
-    .serif { font-family: Didot, "Bodoni 72", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .018em; }
-    .eyebrow { color: var(--gold); font-size: 11px; letter-spacing: .22em; line-height: 1; text-transform: uppercase; font-weight: 700; }
+    /* §1 Regra comercial */
+    .regra { flex: 1 1 320px; max-width: 24em; font-size: clamp(1.3rem, 1.1rem + .6vw, 1.625rem); line-height: 1.45; }
+    .regra-linha { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
 
-    .skip-link { position: absolute; top: -100px; left: 16px; z-index: 200; padding: 10px 14px; background: var(--green-950); color: var(--gold-soft); border: 1px solid var(--line-dark); }
-    .skip-link:focus { top: 12px; }
+    /* §3 Processo, em fundo escuro */
+    .secao.escuro { border-bottom: 0; }
+    .escuro .rubrica .paragrafo { color: var(--champanhe); }
+    .escuro .lema { max-width: 14em; margin-bottom: 20px; }
+    .escuro .lema em { color: var(--champanhe); }
+    .processo-texto { max-width: 34em; margin-bottom: 48px; font-size: 1.1875rem; color: rgba(245,241,232,.8); }
+    .etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; list-style: none; padding: 0; }
+    .etapa { display: flex; flex-direction: column; gap: 10px; padding: 20px 0 24px; border-top: 1px solid rgba(184,152,95,.55); }
+    .etapa .nome { font-size: 1.75rem; line-height: 1.1; }
+    .etapa p { font-size: 1.0625rem; line-height: 1.5; color: rgba(245,241,232,.8); }
 
-    .nav { position: fixed; inset: 0 0 auto 0; z-index: 100; background: rgba(13,19,15,.88); backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid var(--line-dark); color: var(--cream-50); }
-    .nav-inner { height: 72px; display: grid; grid-template-columns: 190px 1fr 190px; align-items: center; gap: 24px; }
-    .brand-lockup { display: inline-flex; align-items: center; gap: 10px; color: var(--cream-50); }
-    .brand-lockup img { height: 34px; width: auto; opacity: .92; }
-    .brand-word { display: grid; gap: 2px; line-height: 1; }
-    .brand-word strong { font-size: 13px; letter-spacing: .22em; font-weight: 600; color: var(--cream-50); }
-    .brand-word span { font-size: 9px; letter-spacing: .26em; color: rgba(217,195,152,.74); text-transform: uppercase; }
-    .nav-links { display: flex; justify-content: center; align-items: center; gap: 24px; }
-    .nav-links a, .nav-action a, .nav-toggle { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: rgba(251,247,239,.74); }
-    .nav-links a:hover { color: var(--gold-soft); }
-    .nav-action { justify-self: end; }
-    .nav-action a { min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid rgba(217,195,152,.36); color: var(--gold-soft); transition: background .2s var(--ease), color .2s var(--ease); }
-    .nav-action a:hover { background: var(--gold-soft); color: var(--green-950); }
-    .nav-toggle { display: none; background: transparent; border: 1px solid rgba(217,195,152,.36); padding: 8px 11px; color: var(--gold-soft); cursor: pointer; }
-
-    .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 18px; border: 1px solid transparent; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--gold-soft); border-color: var(--gold-soft); color: var(--green-950); }
-    .btn-outline { border-color: rgba(217,195,152,.42); color: var(--cream-50); }
-    .btn-outline:hover { background: rgba(217,195,152,.09); border-color: var(--gold-soft); }
-    .btn-dark { border-color: var(--line); color: var(--ink); }
-    .btn-dark:hover { background: var(--green-950); color: var(--cream-50); border-color: var(--green-950); }
-
-    .hero { min-height: 92vh; padding: 134px 0 72px; background: linear-gradient(120deg, rgba(13,19,15,.98), rgba(18,26,21,.96) 52%, rgba(29,42,34,.90)), radial-gradient(circle at 82% 28%, rgba(217,195,152,.16), transparent 35vw); color: var(--cream-50); overflow: hidden; position: relative; }
-    .hero::after { content: ""; position: absolute; right: -120px; bottom: -150px; width: min(48vw, 560px); height: min(48vw, 560px); background: url("../assets/aethelred_monogram_transparent.png") center/contain no-repeat; opacity: .10; }
-    .hero-layout { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: clamp(48px, 8vw, 116px); align-items: end; }
-    .hero-logo-lockup { display: inline-grid; gap: 14px; margin-bottom: 42px; }
-    .hero-logo-lockup img { width: 92px; height: auto; }
-    .hero-logo-lockup strong { color: var(--cream-50); font-size: clamp(26px, 3.2vw, 42px); letter-spacing: .24em; font-weight: 500; line-height: 1; }
-    .hero-logo-lockup span { color: rgba(217,195,152,.78); font-size: 12px; letter-spacing: .48em; text-transform: uppercase; }
-    .hero h1 { max-width: 760px; margin: 14px 0 0; font-size: clamp(46px, 7.2vw, 84px); line-height: .98; text-transform: uppercase; }
-    .hero-lead { max-width: 620px; margin: 24px 0 0; color: rgba(251,247,239,.72); font-size: clamp(17px, 2vw, 20px); line-height: 1.55; font-weight: 300; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .hero-note { border-left: 1px solid var(--line-dark); padding-left: 26px; color: rgba(251,247,239,.64); font-size: 14px; line-height: 1.65; }
-    .hero-note strong { display: block; color: var(--gold-soft); margin-bottom: 10px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
-
-    .status-strip { background: var(--green-950); color: var(--cream-50); border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
-    .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--line-dark); }
-    .status-item { min-height: 132px; padding: 24px; border-right: 1px solid var(--line-dark); }
-    .status-item span { display: block; margin-bottom: 24px; color: var(--gold); font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: .12em; }
-    .status-item strong { display: block; font-size: 17px; font-weight: 500; margin-bottom: 8px; }
-    .status-item p { margin: 0; color: rgba(251,247,239,.62); font-size: 14px; line-height: 1.5; }
-
-    .section { padding: clamp(82px, 10vw, 128px) 0; }
-    .section-head { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 86px); align-items: end; margin-bottom: 44px; }
-    .section-head h2 { margin: 14px 0 0; font-size: clamp(34px, 4.8vw, 62px); line-height: 1.02; text-transform: uppercase; }
-    .section-head p { margin: 0; max-width: 650px; color: var(--muted); font-size: 18px; line-height: 1.65; }
-
-    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .panel { border: 1px solid var(--line); background: #fffaf1; padding: clamp(28px, 4.5vw, 48px); min-height: 360px; display: flex; flex-direction: column; justify-content: space-between; }
-    .panel.dark { background: var(--green-900); color: var(--cream-50); border-color: var(--line-dark); }
-    .panel h3 { margin: 24px 0 14px; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.08; font-weight: 400; }
-    .panel p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
-    .panel.dark p { color: rgba(251,247,239,.66); }
-    .num { color: var(--gold); font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: .12em; }
-
-    .dark-section { background: var(--green-900); color: var(--cream-50); position: relative; overflow: hidden; }
-    .dark-section::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(217,195,152,.045) 1px, transparent 1px), linear-gradient(0deg, rgba(217,195,152,.035) 1px, transparent 1px); background-size: 92px 92px; opacity: .8; }
-    .dark-section .container { position: relative; z-index: 1; }
-    .dark-section .section-head p { color: rgba(251,247,239,.68); }
-    .process { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line-dark); background: rgba(251,247,239,.04); }
-    .step { min-height: 286px; padding: 28px; border-right: 1px solid var(--line-dark); display: flex; flex-direction: column; justify-content: space-between; }
-    .step:last-child { border-right: 0; }
-    .step h3 { margin: 0 0 12px; font-size: 24px; font-weight: 500; }
-    .step p { margin: 0; color: rgba(251,247,239,.64); font-size: 14px; line-height: 1.6; }
-
-    .requirements { display: grid; grid-template-columns: .92fr 1.08fr; gap: clamp(34px, 6vw, 86px); align-items: start; }
-    .sticky-card { position: sticky; top: 104px; border: 1px solid var(--line); background: #fffaf1; padding: clamp(30px, 5vw, 52px); }
-    .sticky-card img { width: 76px; margin-bottom: 34px; }
-    .sticky-card h2 { margin: 14px 0 0; font-size: clamp(34px, 4.4vw, 58px); line-height: 1.05; text-transform: uppercase; }
-    .sticky-card p { color: var(--muted); font-size: 16px; line-height: 1.7; }
-    .req-list { border-top: 1px solid var(--line); }
-    .req { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .req h3 { margin: 0 0 7px; font-size: 20px; font-weight: 500; }
-    .req p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.62; }
-
-    .contact-card { border: 1px solid var(--line-dark); background: rgba(251,247,239,.04); padding: clamp(34px, 6vw, 68px); display: grid; grid-template-columns: .95fr 1.05fr; gap: clamp(34px, 6vw, 86px); align-items: end; }
-    .contact-card h2 { margin: 14px 0 0; font-size: clamp(36px, 5.4vw, 68px); line-height: 1.02; text-transform: uppercase; }
-    .contact-card p { color: rgba(251,247,239,.68); font-size: 17px; line-height: 1.68; }
-    .contact-list { border-top: 1px solid var(--line-dark); }
-    .contact-line { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); align-items: baseline; }
-    .contact-line span { color: var(--gold); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
-    .contact-line a { font-size: clamp(20px, 2.5vw, 30px); color: var(--cream-50); }
-    .contact-line a:hover { color: var(--gold-soft); }
-
-    footer { background: var(--green-950); color: rgba(251,247,239,.50); border-top: 1px solid var(--line-dark); padding: 28px 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-    .back-to-top { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 44px; height: 44px; border: 1px solid rgba(217,195,152,.40); background: rgba(13,19,15,.86); color: var(--gold-soft); opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .2s; cursor: pointer; }
-    .back-to-top.visible { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 980px) {
-      .nav-inner { grid-template-columns: 1fr auto; height: 68px; }
-      .nav-links { display: none; }
-      .nav-action { display: none; }
-      .nav-toggle { display: inline-flex; justify-self: end; }
-      .nav-links.open { display: flex; position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; align-items: flex-start; background: rgba(13,19,15,.97); border-bottom: 1px solid var(--line-dark); padding: 20px 24px; }
-      .hero-layout, .section-head, .split-grid, .requirements, .contact-card { grid-template-columns: 1fr; }
-      .hero { min-height: auto; padding-bottom: 70px; }
-      .status-grid { grid-template-columns: 1fr 1fr; }
-      .status-item:nth-child(2) { border-right: 0; }
-      .status-item:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); }
-      .process { grid-template-columns: 1fr 1fr; }
-      .step:nth-child(2) { border-right: 0; }
-      .step:nth-child(-n+2) { border-bottom: 1px solid var(--line-dark); }
-      .sticky-card { position: relative; top: auto; }
-    }
-    @media (max-width: 640px) {
-      .container { width: min(100% - 30px, var(--max)); }
-      .hero h1 { font-size: clamp(38px, 12vw, 54px); }
-      .status-grid, .process { grid-template-columns: 1fr; }
-      .status-item, .step { border-right: 0; border-bottom: 1px solid var(--line-dark); }
-      .status-item:last-child, .step:last-child { border-bottom: 0; }
-      .contact-line, .req { grid-template-columns: 1fr; gap: 8px; }
-    }
+    /* §4 Requisitos da LOI */
+    .lista { max-width: 820px; border: var(--linha); background: var(--papel-2); }
+    .lista .topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 14px 24px; border-bottom: var(--linha); }
+    .lista .passos { padding: 32px 24px; gap: 28px; }
+    .lista .passos em { font-style: normal; font-weight: 400; }
+    .lista .passos .det { display: block; margin-top: 4px; font-size: 1.0625rem; color: var(--grafite); }
+    .lista .base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; border-top: var(--linha); }
+    @media (max-width: 1080px) { .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .etapas { grid-template-columns: 1fr; } .lista .topo, .lista .passos, .lista .base { padding-left: 18px; padding-right: 18px; } }
+    .loi-texto { max-width: 34em; margin-bottom: 32px; font-size: clamp(1.15rem, 1rem + .4vw, 1.3125rem); line-height: 1.55; }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <svg class="grao" aria-hidden="true" focusable="false">
+    <filter id="grao-f"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
+    <rect width="100%" height="100%" filter="url(#grao-f)"></rect>
+  </svg>
 
-  <header class="nav" aria-label="Navegação principal">
-    <div class="container nav-inner">
-      <a href="/" class="nav-brand brand-lockup" aria-label="Voltar para a página principal da AETHELRED">
-        <img src="../assets/aethelred_monogram_transparent.png" alt="" aria-hidden="true" />
-        <span class="brand-word"><strong>AETHELRED</strong><span>Export</span></span>
-      </a>
-      <nav class="nav-links" id="navLinks" aria-label="Seções do site">
-        <a href="/">Principal</a>
-        <a href="#atuacao">Atuação</a>
-        <a href="#processo">Processo</a>
-        <a href="#loi">LOI</a>
-        <a href="#contato">Contato</a>
+  <header class="cabecalho">
+    <div class="container">
+      <a class="assinatura" href="/"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="/private/">PRIVATE</a></li>
+          <li><a href="/export/" aria-current="page">EXPORT</a></li>
+          <li><a href="#contato">CONTATO</a></li>
+        </ul>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
-      <div class="nav-action"><a href="mailto:export@aethelred.com.br?subject=Demanda%20Export%20-%20AETHELRED">Contato</a></div>
     </div>
   </header>
+  <nav class="indice" aria-label="Seções desta página">
+    <div class="container">
+      <ol>
+        <li><a href="#regra">§1 Regra</a></li>
+        <li><a href="#atuacao">§2 Atuação</a></li>
+        <li><a href="#processo">§3 Processo</a></li>
+        <li><a href="#loi">§4 LOI</a></li>
+        <li><a href="#contato">§5 Contato</a></li>
+      </ol>
+      <span class="rotulo circulacao">Ref. AP/EXP · Exportação · Importação · Intermediação</span>
+    </div>
+  </nav>
 
   <main id="conteudo">
-    <section class="hero" id="top">
-      <div class="container hero-layout">
-        <div>
-          <div class="hero-logo-lockup" aria-label="AETHELRED Export">
-            <img src="../assets/aethelred_monogram_transparent.png" alt="" aria-hidden="true" />
-            <strong>AETHELRED</strong>
-            <span>Export</span>
-          </div>
-          <div class="eyebrow">Exportação · Importação · Intermediação</div>
-          <h1 class="serif">Operações internacionais com filtro comercial.</h1>
-          <p class="hero-lead">A AETHELRED Export organiza demandas, fornecedores e documentação para que uma oportunidade internacional avance apenas quando existe base real.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="mailto:export@aethelred.com.br?subject=Demanda%20comercial%20-%20AETHELRED%20Export&body=Produto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%2Fempresa%3A%0ARepresentante%20autorizado%3A%0ADocumentos%20dispon%C3%ADveis%3A">Enviar demanda</a>
-            <a class="btn btn-outline" href="#loi">Ver requisitos</a>
-          </div>
-        </div>
-        <aside class="hero-note" aria-label="Critério comercial">
-          <strong>Regra comercial</strong>
-          Antes de preço, comissão ou acesso a fornecedor, validamos comprador, representante, documento, canal oficial e coerência da demanda.
-        </aside>
-      </div>
-    </section>
-
-    <section class="status-strip" aria-label="Filtros comerciais">
-      <div class="container status-grid">
-        <div class="status-item"><span>01</span><strong>Comprador</strong><p>Identificação da contraparte e responsável pelo pagamento.</p></div>
-        <div class="status-item"><span>02</span><strong>Representante</strong><p>Autoridade, mandato e assinatura compatível.</p></div>
-        <div class="status-item"><span>03</span><strong>Produto</strong><p>Volume, destino, frequência e termos preliminares.</p></div>
-        <div class="status-item"><span>04</span><strong>Documentos</strong><p>LOI e suporte mínimo para avaliação comercial.</p></div>
-      </div>
-    </section>
-
-    <section class="section" id="atuacao">
+    <section class="abertura" aria-labelledby="titulo">
+      <span class="marca-dagua" aria-hidden="true"></span>
       <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Atuação</div><h2 class="serif">Onde entramos</h2></div>
-          <p>A vertical Export existe para reduzir ruído em negociações internacionais e proteger tempo, reputação e acesso comercial.</p>
+        <div class="folha rotulo"><span>Aethelred Export · Divisão de operações internacionais</span><span>Fls. 01</span></div>
+        <div class="titulo-linha">
+          <h1 id="titulo">Operações internacionais com <em>filtro comercial.</em></h1>
         </div>
-        <div class="split-grid">
-          <article class="panel dark"><div><div class="num">01</div><h3 class="serif">Demanda internacional</h3><p>Recebimento, organização e qualificação de demandas de compradores, tradings ou representantes autorizados.</p></div></article>
-          <article class="panel"><div><div class="num">02</div><h3 class="serif">Fornecedores e plantas</h3><p>Encaminhamento comercial apenas quando a oportunidade apresenta documentação, seriedade e possibilidade concreta de avanço.</p></div></article>
-          <article class="panel"><div><div class="num">03</div><h3 class="serif">Documentação</h3><p>Revisão preliminar da LOI e dos elementos necessários para verificar autoridade, produto, destino e estrutura de pagamento.</p></div></article>
-          <article class="panel dark"><div><div class="num">04</div><h3 class="serif">Negociação</h3><p>Organização da conversa comercial para avançar para preço, capacidade, termos, pagamento e execução com maior previsibilidade.</p></div></article>
+        <div class="corpo">
+          <dl class="ficha">
+            <dt>EMITENTE</dt><dd>Aethelred Partners LTDA</dd>
+            <dt>DIVISÃO</dt><dd>Export</dd>
+            <dt>ESCOPO</dt><dd>Exportação · Importação · Intermediação</dd>
+            <dt>ENTRADA</dt><dd>Demanda com documento</dd>
+          </dl>
+          <div class="texto">
+            <p class="lead">Organizamos demandas, fornecedores e documentação para que uma oportunidade internacional avance apenas quando existe base real.</p>
+            <div class="atalhos">
+              <a class="acao cheia" href="mailto:export@aethelred.com.br?subject=Demanda%20comercial%20%C2%B7%20Aethelred%20Export&amp;body=Produto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%2Fempresa%3A%0ARepresentante%20autorizado%3A%0ADocumentos%20dispon%C3%ADveis%3A">Enviar demanda</a>
+              <a class="acao" href="#loi">Ver requisitos da LOI</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section dark-section" id="processo">
+    <section class="secao" id="regra" aria-labelledby="t-regra">
       <div class="container">
-        <div class="section-head">
-          <div><div class="eyebrow">Processo</div><h2 class="serif">Menos promessa. Mais validação.</h2></div>
-          <p>Operações internacionais sérias não começam por preço. Começam por clareza da contraparte, documento consistente e caminho comercial possível.</p>
+        <div class="rubrica">
+          <span class="paragrafo" aria-hidden="true">§1</span>
+          <h2 class="rotulo" id="t-regra" style="color: var(--tinta)">Regra comercial</h2>
+          <span class="rotulo">Fls. 02</span>
         </div>
-        <div class="process">
-          <div class="step"><div class="num">01</div><div><h3>Entrada</h3><p>Recebemos o contexto da demanda, produto, quantidade, destino e parte compradora.</p></div></div>
-          <div class="step"><div class="num">02</div><div><h3>Filtro</h3><p>Validamos autoridade, assinatura, canal oficial, coerência documental e seriedade.</p></div></div>
-          <div class="step"><div class="num">03</div><div><h3>Estrutura</h3><p>Organizamos a comunicação e o caminho para fornecedor, planta ou parceiro adequado.</p></div></div>
-          <div class="step"><div class="num">04</div><div><h3>Avanço</h3><p>Somente então a conversa segue para preço, capacidade, termos e execução.</p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="loi">
-      <div class="container requirements">
-        <aside class="sticky-card">
-          <img src="../assets/aethelred_monogram_transparent.png" alt="Monograma AETHELRED" />
-          <div class="eyebrow">Padrão documental</div>
-          <h2 class="serif">LOI com base real</h2>
-          <p>Documento genérico ou incompleto não é suficiente. A LOI precisa permitir uma checagem comercial mínima antes de acionar estruturas operacionais.</p>
-          <a class="btn btn-dark" href="mailto:loi@aethelred.com.br?subject=LOI%20-%20AETHELRED%20Export">Enviar LOI</a>
-        </aside>
-        <div class="req-list">
-          <div class="req"><div class="num">01</div><div><h3>Comprador e autoridade</h3><p>Identificação do comprador final ou trading, representante autorizado, função, poderes e canal oficial.</p></div></div>
-          <div class="req"><div class="num">02</div><div><h3>Produto, volume e destino</h3><p>Descrição objetiva do produto, quantidade, destino, frequência esperada e termos comerciais preliminares.</p></div></div>
-          <div class="req"><div class="num">03</div><div><h3>Passaporte e assinatura</h3><p>Documentação do representante autorizado com assinatura compatível com a assinatura da LOI.</p></div></div>
-          <div class="req"><div class="num">04</div><div><h3>Dados bancários</h3><p>Informações da entidade responsável pelo pagamento para validação mínima da estrutura financeira.</p></div></div>
-          <div class="req"><div class="num">05</div><div><h3>Emissão correta</h3><p>LOI emitida para a empresa operacional adequada, conforme o grupo de atuação ligado às plantas.</p></div></div>
+        <div class="conteudo regra-linha">
+          <p class="regra">Antes de preço, comissão ou acesso a fornecedor, validamos comprador, representante, documento, canal oficial e coerência da demanda.</p>
+          <ol class="passos">
+            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">1.1</span> <em>Comprador.</em> Identificação da contraparte e de quem responde pelo pagamento.</span></li>
+            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">1.2</span> <em>Representante.</em> Autoridade, mandato e assinatura compatível.</span></li>
+            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">1.3</span> <em>Produto.</em> Volume, destino, frequência e termos preliminares.</span></li>
+            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">1.4</span> <em>Documentos.</em> LOI e suporte mínimo para a avaliação comercial.</span></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="section dark-section" id="contato">
-      <div class="container contact-card">
-        <div>
-          <div class="eyebrow">Contato</div>
-          <h2 class="serif">Envie a demanda.</h2>
-          <p>Para análise inicial, envie produto, volume, destino, comprador, representante autorizado e documentação disponível.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="mailto:export@aethelred.com.br?subject=Demanda%20Export%20-%20AETHELRED">Contato Export</a><a class="btn btn-outline" href="/">Voltar ao principal</a></div>
+    <section class="secao" id="atuacao" aria-labelledby="t-atuacao">
+      <div class="container">
+        <div class="rubrica">
+          <span class="paragrafo" aria-hidden="true">§2</span>
+          <h2 class="rotulo" id="t-atuacao" style="color: var(--tinta)">Atuação</h2>
+          <span class="rotulo">Fls. 03</span>
+          <p class="nota-lateral">A Export existe para reduzir ruído em negociações internacionais e proteger tempo, reputação e acesso comercial.</p>
         </div>
-        <div class="contact-list">
-          <div class="contact-line"><span>Export</span><a href="mailto:export@aethelred.com.br">export@aethelred.com.br</a></div>
-          <div class="contact-line"><span>LOI</span><a href="mailto:loi@aethelred.com.br">loi@aethelred.com.br</a></div>
-          <div class="contact-line"><span>Holding</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></div>
+        <div class="conteudo">
+          <ol class="clausulas">
+            <li><span class="num">2.1</span><span><em>Demanda internacional.</em> Recebimento, organização e qualificação de demandas de compradores, tradings ou representantes autorizados.</span></li>
+            <li><span class="num">2.2</span><span><em>Fornecedores e plantas.</em> Encaminhamento comercial só quando a oportunidade tem documentação, seriedade e chance concreta de avanço.</span></li>
+            <li><span class="num">2.3</span><span><em>Documentação.</em> Revisão preliminar da LOI e do que é preciso para verificar autoridade, produto, destino e estrutura de pagamento.</span></li>
+            <li><span class="num">2.4</span><span><em>Negociação.</em> Organização da conversa para chegar a preço, capacidade, termos, pagamento e execução com mais previsibilidade.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao escuro" id="processo" aria-labelledby="t-processo">
+      <div class="container">
+        <div class="rubrica">
+          <span class="paragrafo" aria-hidden="true">§3</span>
+          <h2 class="rotulo" id="t-processo" style="color: var(--papel)">Processo</h2>
+          <span class="rotulo">Fls. 04</span>
+        </div>
+        <div class="conteudo">
+          <p class="lema">Menos promessa. <em>Mais validação.</em></p>
+          <p class="processo-texto">Operação internacional séria não começa por preço. Começa por contraparte clara, documento consistente e um caminho comercial possível.</p>
+          <ol class="etapas">
+            <li class="etapa"><span class="num">3.1</span><span class="nome">Entrada</span><p>Recebemos o contexto: produto, quantidade, destino e parte compradora.</p></li>
+            <li class="etapa"><span class="num">3.2</span><span class="nome">Filtro</span><p>Validamos autoridade, assinatura, canal oficial, coerência documental e seriedade.</p></li>
+            <li class="etapa"><span class="num">3.3</span><span class="nome">Estrutura</span><p>Organizamos a comunicação e o caminho até o fornecedor, a planta ou o parceiro adequado.</p></li>
+            <li class="etapa"><span class="num">3.4</span><span class="nome">Avanço</span><p>Só então a conversa segue para preço, capacidade, termos e execução.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="loi" aria-labelledby="t-loi">
+      <div class="container">
+        <div class="rubrica">
+          <span class="paragrafo" aria-hidden="true">§4</span>
+          <h2 class="rotulo" id="t-loi" style="color: var(--tinta)">Padrão documental</h2>
+          <span class="rotulo">Fls. 05</span>
+          <p class="nota-lateral">A LOI e os documentos seguem para o endereço próprio da LOI, não para o e-mail geral.</p>
+        </div>
+        <div class="conteudo">
+          <p class="loi-texto">Documento genérico ou incompleto não basta. A LOI precisa permitir uma checagem comercial mínima antes de acionar qualquer estrutura operacional.</p>
+          <div class="lista">
+            <div class="topo rotulo"><span style="color: var(--tinta)">Lista AP-EXP-04 · Requisitos mínimos da LOI</span><span>5 itens</span></div>
+            <ol class="passos">
+              <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.1</span> <em>Comprador e autoridade.</em><span class="det">Comprador final ou trading, representante autorizado, função, poderes e canal oficial.</span></span></li>
+              <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.2</span> <em>Produto, volume e destino.</em><span class="det">Descrição objetiva do produto, quantidade, destino, frequência esperada e termos preliminares.</span></span></li>
+              <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.3</span> <em>Passaporte e assinatura.</em><span class="det">Documento do representante autorizado, com assinatura compatível com a da LOI.</span></span></li>
+              <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.4</span> <em>Dados bancários.</em><span class="det">Dados da entidade que paga, para a validação mínima da estrutura financeira.</span></span></li>
+              <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.5</span> <em>Emissão correta.</em><span class="det">LOI emitida para a empresa operacional adequada, conforme o grupo ligado às plantas.</span></span></li>
+            </ol>
+            <div class="base">
+              <span class="rotulo">Envio: loi@aethelred.com.br</span>
+              <a class="acao cheia" href="mailto:loi@aethelred.com.br?subject=LOI%20%C2%B7%20Aethelred%20Export">Enviar LOI</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="contato" aria-labelledby="t-contato" style="border-bottom: 0">
+      <div class="container">
+        <div class="rubrica">
+          <span class="paragrafo" aria-hidden="true">§5</span>
+          <h2 class="rotulo" id="t-contato" style="color: var(--tinta)">Contato</h2>
+          <span class="rotulo">Fls. 06</span>
+        </div>
+        <div class="conteudo">
+          <p class="contato-texto">Para a análise inicial, envie produto, volume, destino, comprador, representante autorizado e a documentação disponível.</p>
+          <dl class="contatos">
+            <div><dt>Export</dt><dd><a href="mailto:export@aethelred.com.br">export@aethelred.com.br</a></dd></div>
+            <div><dt>LOI</dt><dd><a href="mailto:loi@aethelred.com.br">loi@aethelred.com.br</a></dd></div>
+            <div><dt>Holding</dt><dd><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></dd></div>
+          </dl>
+          <div class="contato-acoes">
+            <a class="acao cheia" href="mailto:export@aethelred.com.br?subject=Demanda%20comercial%20%C2%B7%20Aethelred%20Export&amp;body=Produto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%2Fempresa%3A%0ARepresentante%20autorizado%3A%0ADocumentos%20dispon%C3%ADveis%3A">Enviar demanda</a>
+            <a class="acao" href="/">Voltar à holding</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <div>© AETHELRED Export</div>
-      <div>Validação documental · Intermediação comercial · Operações internacionais</div>
+  <p class="fim container" aria-hidden="true">FIM DO DOCUMENTO</p>
+
+  <footer class="rodape">
+    <div class="container">
+      <span>AETHELRED PARTNERS LTDA · DIVISÃO EXPORT · BRASÍLIA/DF</span>
+      <nav aria-label="Rodapé"><a href="/">INÍCIO</a><a href="/private/">AETHELRED PRIVATE</a><span>06 FOLHAS</span></nav>
     </div>
   </footer>
-
-  <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">↑</button>
-
-  <script>
-    const toggle = document.getElementById('navToggle');
-    const nav = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    const backToTop = document.getElementById('backToTop');
-    const onScroll = () => backToTop.classList.toggle('visible', window.scrollY > 720);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    onScroll();
-  </script>
 </body>
 </html>

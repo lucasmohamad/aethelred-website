@@ -1,0 +1,196 @@
+/* Aethelred — base comum do site. Manual da marca, edição 02 (dez 2026).
+   Fontes: carregar no <head> de cada página:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+*/
+
+:root {
+  /* Cores */
+  --papel: #F5F1E8;      /* fundo */
+  --papel-2: #ECE6DA;    /* áreas de destaque, formulários */
+  --tinta: #1A1614;      /* texto, logo em uma cor */
+  --carvao: #2C2824;     /* fundos escuros */
+  --grafite: #5E564C;    /* texto secundário (6,4:1 sobre papel) */
+  --cinza: #9B8E7E;      /* só linhas e divisórias, nunca texto */
+  --champanhe: #B8985F;  /* símbolo, filetes; texto só sobre escuro */
+  --selo: #9B2D20;       /* sigilo: no máximo um por página */
+
+  /* Tipografia */
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --t-display: clamp(2.75rem, 1.6rem + 4.2vw, 4rem);   /* 44 → 64 */
+  --t-titulo: clamp(2rem, 1.5rem + 1.8vw, 2.5rem);      /* 32 → 40 */
+  --t-sub: 1.5rem;                                      /* 24 */
+  --t-texto: 1.125rem;                                  /* 18 */
+  --t-nota: 0.9375rem;                                  /* 15 */
+  --t-rotulo: 0.75rem;                                  /* 12 */
+
+  /* Espaço e grade */
+  --max: 1200px;
+  --pad: clamp(20px, 4vw, 72px);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 72px; --s7: 120px;
+  --linha: 1px solid var(--tinta);
+  --linha-leve: 1px solid var(--cinza);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: var(--t-texto);
+  line-height: 1.6;
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 { font-weight: 300; letter-spacing: -0.015em; text-wrap: balance; }
+strong, b { font-weight: 500; }
+em, i { font-style: italic; }
+table { border-collapse: collapse; font-variant-numeric: lining-nums tabular-nums; }
+
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--champanhe); }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.escuro :focus-visible { outline-color: var(--papel); }
+::selection { background: var(--tinta); color: var(--papel); }
+
+/* Tipos */
+.display { font-size: var(--t-display); line-height: 1.04; letter-spacing: -0.02em; }
+.titulo  { font-size: var(--t-titulo); line-height: 1.1; }
+.sub     { font-size: var(--t-sub); line-height: 1.35; font-style: italic; }
+.nota    { font-size: var(--t-nota); line-height: 1.5; }
+.mono, .rotulo, .ref { font-family: var(--mono); font-variant-numeric: lining-nums; }
+.rotulo  { font-size: var(--t-rotulo); letter-spacing: 0.1em; text-transform: uppercase; color: var(--grafite); }
+.ref     { font-size: 0.8125rem; letter-spacing: 0.04em; }
+.grafite { color: var(--grafite); }
+
+/* Estrutura */
+.container { width: 100%; max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
+.escuro { background: var(--tinta); color: var(--papel); }
+.escuro .rotulo { color: var(--champanhe); }
+.pular { position: absolute; left: -9999px; top: 0; }
+.pular:focus { left: var(--s2); top: var(--s2); z-index: 10; padding: var(--s1) var(--s2); background: var(--tinta); color: var(--papel); }
+
+/* Cabeçalho com assinatura tipográfica (não substitui o logo) */
+.cabecalho { border-bottom: var(--linha); }
+.cabecalho .container { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 64px; }
+.assinatura { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: 0.12em; text-decoration: none; }
+.simbolo {
+  display: inline-block; width: 18px; height: 21px; background: currentColor;
+  -webkit-mask: url(../aethelred_monogram_transparent.png) center / contain no-repeat;
+          mask: url(../aethelred_monogram_transparent.png) center / contain no-repeat;
+}
+.menu { display: flex; gap: var(--s3); list-style: none; padding: 0; font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: 0.1em; }
+.menu a { text-decoration: none; }
+.menu a:hover, .menu a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--tinta); }
+
+/* Ações */
+.acao {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px;
+  border: var(--linha); background: transparent; color: inherit;
+  font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer;
+}
+.acao:hover { background: var(--tinta); color: var(--papel); }
+.acao.cheia { background: var(--tinta); color: var(--papel); }
+.acao.cheia:hover { background: var(--carvao); }
+.escuro .acao { border-color: var(--papel); }
+.escuro .acao:hover { background: var(--papel); color: var(--tinta); }
+
+/* Formulário */
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: 0.1em; text-transform: uppercase; color: var(--grafite); }
+.campo input, .campo select, .campo textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 0; border-bottom: var(--linha); border-radius: 0;
+  background: var(--papel-2); color: var(--tinta); font: inherit; font-size: 1rem;
+}
+.campo textarea { min-height: 120px; resize: vertical; }
+
+/* Linguagem de documento */
+.tarja { display: inline-block; width: 8em; height: 1em; vertical-align: -0.12em; background: var(--tinta); }
+.carimbo {
+  display: inline-block; padding: 4px; border: 2px solid var(--selo); color: var(--selo); transform: rotate(-6deg);
+  font-family: var(--mono); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; mix-blend-mode: multiply;
+}
+.carimbo > span { display: block; padding: 8px 16px; border: 1px solid var(--selo); }
+
+
+/* Páginas em formato de documento (home, Private, Export)
+   Grão de papel, índice de seções, abertura, seções com §, cláusulas, passos, fim e rodapé. */
+body { position: relative; }
+.grao { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; opacity: .06; pointer-events: none; mix-blend-mode: multiply; }
+
+.indice { border-bottom: var(--linha); }
+.indice .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; }
+.circulacao { padding: 12px 0; }
+.indice ol { display: flex; flex-wrap: wrap; gap: 0 32px; list-style: none; padding: 0; font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: .06em; }
+.indice a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.indice a:hover { text-decoration: underline; }
+
+/* Abertura */
+.abertura { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 120px) 0 clamp(64px, 8vw, 112px); border-bottom: var(--linha); }
+.marca-dagua {
+  position: absolute; right: -4%; top: 6%; width: clamp(280px, 38vw, 560px); aspect-ratio: 385 / 440; opacity: .035; background: var(--tinta);
+  -webkit-mask: url(../aethelred_monogram_transparent.png) center / contain no-repeat;
+          mask: url(../aethelred_monogram_transparent.png) center / contain no-repeat;
+}
+.abertura .folha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-bottom: 40px; }
+.abertura .titulo-linha { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 64px; }
+.abertura h1 { flex: 999 1 600px; max-width: 10.5em; font-size: clamp(3.25rem, 1.4rem + 7vw, 8.25rem); line-height: .96; letter-spacing: -.025em; }
+.abertura .corpo { position: relative; display: flex; flex-wrap: wrap; gap: 32px 64px; margin-top: clamp(48px, 6vw, 88px); }
+.ficha { flex: 0 1 300px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-family: var(--mono); font-size: var(--t-rotulo); line-height: 1.5; color: var(--grafite); }
+.ficha dd { color: var(--tinta); }
+.abertura .texto { flex: 999 1 480px; display: flex; flex-direction: column; gap: 32px; }
+.abertura .lead { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.625rem); line-height: 1.45; max-width: 30em; }
+.atalhos { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Seções numeradas */
+.secao { padding: clamp(56px, 7vw, 104px) 0; border-top: 0; border-bottom: var(--linha); }
+.secao > .container { display: flex; flex-wrap: wrap; gap: 32px 64px; }
+.rubrica { flex: 0 1 220px; display: flex; flex-direction: column; gap: 8px; }
+.rubrica .paragrafo { font-size: 2.75rem; line-height: 1; }
+.rubrica .nota-lateral { margin-top: 12px; font-family: var(--mono); font-size: var(--t-rotulo); line-height: 1.7; color: var(--grafite); }
+.conteudo { flex: 999 1 560px; min-width: 0; }
+
+.clausulas { display: flex; flex-direction: column; gap: 36px; max-width: 760px; list-style: none; padding: 0; }
+.clausulas li { display: flex; gap: 24px; font-size: clamp(1.15rem, 1rem + .4vw, 1.3125rem); line-height: 1.55; }
+.num { flex: 0 0 auto; font-family: var(--mono); font-size: .8125rem; color: var(--grafite); padding-top: .35em; font-variant-numeric: lining-nums; }
+.passos { flex: 1 1 380px; display: flex; flex-direction: column; gap: 22px; list-style: none; padding: 0; font-size: 1.1875rem; line-height: 1.5; }
+.passos li { display: flex; gap: 18px; }
+.caixa { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 6px; border: 1px solid var(--tinta); }
+.lema { flex: 1 1 280px; font-size: clamp(2.125rem, 1.6rem + 1.6vw, 3.125rem); font-style: italic; line-height: 1.1; letter-spacing: -.01em; }
+.fim { display: flex; align-items: center; gap: 24px; padding-bottom: 56px; font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: .2em; color: var(--grafite); }
+.fim::before, .fim::after { content: ""; flex: 1 1 0; height: 1px; background: rgba(26,22,20,.3); }
+.rodape { font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: .08em; color: var(--grafite); padding: 22px 0; }
+.rodape a { color: var(--grafite); }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.escuro .num, .escuro .rubrica .nota-lateral { color: rgba(245,241,232,.72); }
+.escuro .caixa { border-color: var(--papel); }
+
+/* Lista de contatos */
+.contatos { max-width: 760px; border-top: var(--linha); }
+.contatos div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; padding: 18px 0; border-bottom: 1px dotted rgba(26,22,20,.45); }
+.contatos dt { flex: 0 0 200px; font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--grafite); }
+.contatos dd { flex: 1 1 260px; font-size: 1.25rem; }
+.contato-texto { max-width: 34em; margin-bottom: 32px; font-size: clamp(1.15rem, 1rem + .4vw, 1.3125rem); line-height: 1.55; }
+.contato-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+
+/* Rodapé */
+.rodape .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+
+@media (max-width: 720px) {
+  .menu { gap: var(--s2); }
+  .circulacao { display: none; }
+  .contatos dt { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
