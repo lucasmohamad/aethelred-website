@@ -13,29 +13,28 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/assets/css/base.css">
   <style>
-    .erro { min-height: calc(100vh - 65px); display: flex; align-items: center; padding: var(--s6) 0; }
-    .erro .container { display: flex; flex-direction: column; gap: var(--s4); }
-    .erro p { max-width: 34rem; }
-    .erro .acoes { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    .topo { position: static; color: var(--tinta); border-bottom: 1px solid var(--pedra); }
+    .nao-encontrada { min-height: calc(100svh - 160px); display: flex; flex-direction: column; justify-content: center; padding: 96px var(--m); }
+    .nao-encontrada h1 { font-size: clamp(2.6rem, 1.4rem + 3.4vw, 5rem); line-height: 1; letter-spacing: -.025em; margin: 22px 0 26px; max-width: 14ch; }
+    .nao-encontrada p { color: var(--grafite); max-width: 30em; margin: 0 0 40px; }
   </style>
 </head>
 <body>
-  <header class="cabecalho">
-    <div class="container">
-      <a class="assinatura" href="/"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
-    </div>
+  <header class="topo">
+    <a class="marca" href="/" aria-label="Aethelred Partners, início"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
   </header>
-  <main class="erro">
-    <div class="container">
-      <p class="rotulo">Erro 404 · Registro não localizado</p>
-      <h1 class="display">Este endereço não consta no arquivo.</h1>
-      <p class="grafite">O link pode estar incompleto ou a página foi retirada. Se alguém lhe enviou este endereço, peça a referência correta.</p>
-      <div class="acoes">
-        <a class="acao" href="/">Início</a>
-        <a class="acao" href="/private/">Aethelred Private</a>
-        <a class="acao" href="/export/">Aethelred Export</a>
-      </div>
+  <main class="nao-encontrada">
+    <span class="rot">Erro 404</span>
+    <h1>Esta página não está <em>aqui.</em></h1>
+    <p>O endereço pode ter mudado ou nunca ter existido. Os caminhos abaixo levam ao que costuma ser procurado.</p>
+    <div class="acoes">
+      <a class="btn cheio" href="/">Início</a>
+      <a class="btn" href="/private/">Aethelred Private</a>
+      <a class="btn" href="/export/">Aethelred Export</a>
     </div>
   </main>
+  <footer class="rodape" style="padding-top:28px">
+    <div class="baixo" style="padding-top:0"><span>Aethelred Partners</span><span>Private · Export</span></div>
+  </footer>
 </body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aethelred Partners — Holding comercial em Brasília</title>
-  <meta name="description" content="Aethelred Partners: holding comercial em Brasília para consultoria, intermediação de negócios e operações internacionais. Divisões Private e Export.">
+  <title>Aethelred Partners — Acesso privado a ativos, pessoas e oportunidades</title>
+  <meta name="description" content="A Aethelred aproxima compradores, vendedores e parceiros em negociações fora do mercado aberto: ativos de alto valor, oportunidades privadas e as conexões que levam até elas.">
   <meta name="theme-color" content="#F5F1E8">
   <link rel="canonical" href="https://aethelred.com.br/">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Aethelred Partners">
-  <meta property="og:title" content="Aethelred Partners — Antes de executar, validar.">
-  <meta property="og:description" content="Holding comercial em Brasília para consultoria, intermediação de negócios e operações internacionais.">
+  <meta property="og:title" content="Aethelred Partners — O que tem valor raramente está anunciado.">
+  <meta property="og:description" content="Negociações fora do mercado aberto: ativos de alto valor, oportunidades privadas e as conexões que levam até elas.">
   <meta property="og:url" content="https://aethelred.com.br/">
   <meta property="og:image" content="https://aethelred.com.br/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,189 +21,154 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/assets/css/base.css">
-  <style>
-    /* Home da holding — só o que é desta página. O comum fica em /assets/css/base.css. */
-    .logo {
-      flex: 0 0 auto; width: clamp(150px, 16vw, 220px); aspect-ratio: 899 / 694; background: var(--tinta);
-      -webkit-mask: url(/assets/aethelred_full_transparent.png) center / contain no-repeat;
-              mask: url(/assets/aethelred_full_transparent.png) center / contain no-repeat;
-    }
-
-    /* §2 Divisões, em fundo escuro */
-    .secao.escuro { border-bottom: 0; }
-    .escuro .rubrica .paragrafo { color: var(--champanhe); }
-    .divisoes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--champanhe); }
-    .divisao { display: flex; flex-direction: column; gap: 20px; padding: 32px 40px 8px 0; text-decoration: none; }
-    .divisao + .divisao { padding: 32px 0 8px 40px; border-left: 1px solid rgba(184,152,95,.45); }
-    .divisao .nome { font-size: clamp(2.25rem, 1.6rem + 2vw, 3.5rem); line-height: 1.02; letter-spacing: -.02em; }
-    .divisao .det { max-width: 26em; font-size: 1.125rem; line-height: 1.55; color: rgba(245,241,232,.8); }
-    .divisao .ir { margin-top: auto; padding-top: 12px; font-family: var(--mono); font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--champanhe); }
-    .divisao:hover .ir { text-decoration: underline; text-underline-offset: .3em; }
-    .divisao:focus-visible { outline-offset: 6px; }
-
-    /* §3 Método */
-    .metodo { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
-    .metodo .lead { flex: 1 1 320px; max-width: 24em; font-size: clamp(1.3rem, 1.1rem + .6vw, 1.625rem); line-height: 1.45; }
-
-    @media (max-width: 720px) {
-      .divisoes { grid-template-columns: 1fr; }
-      .divisao, .divisao + .divisao { padding: 28px 0 32px; border-left: 0; }
-      .divisao + .divisao { border-top: 1px solid rgba(184,152,95,.45); }
-      .logo { width: 128px; }
-    }
-  </style>
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <svg class="grao" aria-hidden="true" focusable="false">
-    <filter id="grao-f"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
-    <rect width="100%" height="100%" filter="url(#grao-f)"></rect>
-  </svg>
 
-  <header class="cabecalho">
-    <div class="container">
-      <a class="assinatura" href="/" aria-current="page"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
-      <nav aria-label="Principal">
-        <ul class="menu">
-          <li><a href="/private/">PRIVATE</a></li>
-          <li><a href="/export/">EXPORT</a></li>
-          <li><a href="#contato">CONTATO</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="topo">
+    <a class="marca" href="/" aria-label="Aethelred Partners, início"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/private/">Private</a>
+      <a href="/export/">Export</a>
+      <a href="#metodo">Como trabalhamos</a>
+      <a class="btn" href="#conversa">Conversar</a>
+    </nav>
   </header>
-  <nav class="indice" aria-label="Seções desta página">
-    <div class="container">
-      <ol>
-        <li><a href="#atuacao">§1 Atuação</a></li>
-        <li><a href="#divisoes">§2 Divisões</a></li>
-        <li><a href="#metodo">§3 Método</a></li>
-        <li><a href="#contato">§4 Contato</a></li>
-      </ol>
-      <span class="rotulo circulacao">Ref. AP/HLD · Brasília/DF</span>
-    </div>
-  </nav>
 
   <main id="conteudo">
-    <section class="abertura" aria-labelledby="titulo">
-      <div class="container">
-        <div class="folha rotulo"><span>Aethelred Partners · Apresentação institucional</span><span>Fls. 01</span></div>
-        <div class="titulo-linha">
-          <h1 id="titulo">Antes de executar, <em>validar.</em></h1>
-          <span class="logo" role="img" aria-label="Aethelred Partners"></span>
+    <section class="abertura">
+      <div class="texto">
+        <span class="logo" role="img" aria-label="Aethelred Partners"></span>
+        <h1>O que tem valor raramente está <em>anunciado.</em></h1>
+        <p>A Aethelred aproxima compradores, vendedores e parceiros em negociações que não passam pelo mercado aberto: ativos de alto valor, oportunidades privadas e as conexões que levam até elas.</p>
+        <div class="acoes">
+          <a class="btn cheio" href="#conversa">Iniciar uma conversa</a>
+          <a class="btn" href="#universos">Onde atuamos</a>
         </div>
-        <div class="corpo">
-          <dl class="ficha">
-            <dt>EMITENTE</dt><dd>Aethelred Partners LTDA</dd>
-            <dt>SEDE</dt><dd>Brasília/DF</dd>
-            <dt>NATUREZA</dt><dd>Holding comercial</dd>
-            <dt>DIVISÕES</dt><dd>Private · Export</dd>
-          </dl>
-          <div class="texto">
-            <p class="lead">Holding comercial em Brasília. Consultoria, intermediação de negócios e operações internacionais, conduzidas com critério, discrição e clareza documental.</p>
-            <div class="atalhos">
-              <a class="acao cheia" href="/private/">Aethelred Private</a>
-              <a class="acao" href="/export/">Aethelred Export</a>
-            </div>
-          </div>
-        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1768850489732-f29ee375f6bf?w=1800&q=75&auto=format&fit=crop" alt="" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="t-aethelred">
+      <div class="lado"><span class="rot rv" id="t-aethelred">A Aethelred</span></div>
+      <div>
+        <p class="declaracao rv">Nosso trabalho não começa pelo que temos para vender. <em>Começa pelo que você procura.</em></p>
+        <ul class="colunas">
+          <li class="rv"><span class="rot">I</span><h3>Acesso</h3><p>Chegamos a proprietários, compradores e intermediários que não aparecem em anúncios nem em plataformas.</p></li>
+          <li class="rv"><span class="rot">II</span><h3>Discrição</h3><p>Seu nome só é apresentado a alguém quando você autoriza. Até lá, a conversa fica entre nós.</p></li>
+          <li class="rv"><span class="rot">III</span><h3>Condução</h3><p>Acompanhamos da primeira conversa ao fechamento e validamos cada parte antes de qualquer passo.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="secao" id="atuacao" aria-labelledby="t-atuacao">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§1</span>
-          <h2 class="rotulo" id="t-atuacao" style="color: var(--tinta)">Atuação</h2>
-          <span class="rotulo">Fls. 02</span>
-          <p class="nota-lateral">Uma holding enxuta para organizar oportunidades, preservar reputação e separar intenção de operação que de fato se conduz.</p>
-        </div>
-        <div class="conteudo">
-          <ol class="clausulas">
-            <li><span class="num">1.1</span><span><em>Consultoria.</em> Estruturação comercial, análise preliminar de viabilidade e organização do contexto para a decisão.</span></li>
-            <li><span class="num">1.2</span><span><em>Assessoria financeira.</em> Leitura da estrutura de pagamento, da documentação de suporte e do alinhamento entre as partes.</span></li>
-            <li><span class="num">1.3</span><span><em>Intermediação.</em> Ponte entre compradores, fornecedores, parceiros e representantes autorizados.</span></li>
-            <li><span class="num">1.4</span><span><em>Comércio internacional.</em> Exportação e importação com validação documental, comprador verificado e execução real.</span></li>
-          </ol>
-        </div>
+    <section class="universos" id="universos" aria-labelledby="t-universos">
+      <div class="cab rv">
+        <div><span class="rot">Aethelred Private</span><h2 id="t-universos">Onde atuamos</h2></div>
+        <p>Mercados em que já temos interlocutores. As imagens ilustram cada universo; não são ofertas. <a class="link" href="/private/">Conhecer a Private</a></p>
+      </div>
+      <div class="grade">
+        <a class="u u1 rv" href="/private/#aviacao"><div class="foto"><img loading="lazy" src="https://images.unsplash.com/photo-1566212775038-532d06eda485?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+          <figcaption><span class="n">01</span><h3>Aviação executiva</h3><p>Aquisição, venda e busca de aeronaves, com e sem anúncio público.</p></figcaption></a>
+        <a class="u u2 rv" href="/private/#nautica"><div class="foto"><img loading="lazy" src="https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=900&q=75&auto=format&fit=crop" alt=""></div>
+          <figcaption><span class="n">02</span><h3>Náutica</h3><p>Iates e embarcações, de proprietário a proprietário.</p></figcaption></a>
+        <a class="u u3 rv" href="/private/#automoveis"><div class="foto"><img loading="lazy" src="https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=900&q=75&auto=format&fit=crop" alt=""></div>
+          <figcaption><span class="n">03</span><h3>Automóveis de coleção</h3><p>Modelos raros, especiais e de procedência documentada.</p></figcaption></a>
+        <a class="u u4 rv" href="/private/#relojoaria"><div class="foto"><img loading="lazy" src="https://images.unsplash.com/photo-1712890933285-7a4371686947?w=900&q=75&auto=format&fit=crop" alt=""></div>
+          <figcaption><span class="n">04</span><h3>Relojoaria e joalheria</h3><p>Peças de alta relojoaria e joias de coleção.</p></figcaption></a>
+        <a class="u u5 rv" href="/private/#arte"><div class="foto"><img loading="lazy" src="https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=900&q=75&auto=format&fit=crop" alt=""></div>
+          <figcaption><span class="n">05</span><h3>Arte e colecionáveis</h3><p>Obras e coleções privadas, com atenção à procedência.</p></figcaption></a>
+        <a class="u u6 rv" href="/private/#imoveis"><div class="foto"><img loading="lazy" src="https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=1600&q=75&auto=format&fit=crop" alt=""></div>
+          <figcaption><span class="n">06</span><h3>Imóveis excepcionais</h3><p>Propriedades que raramente chegam a um anúncio.</p></figcaption></a>
       </div>
     </section>
 
-    <section class="secao escuro" id="divisoes" aria-labelledby="t-divisoes">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§2</span>
-          <h2 class="rotulo" id="t-divisoes" style="color: var(--papel)">Divisões</h2>
-          <span class="rotulo">Fls. 03</span>
-        </div>
-        <div class="conteudo divisoes">
-          <a class="divisao" href="/private/">
-            <span class="rotulo">Ref. AP/PRV</span>
-            <span class="nome">Aethelred <em>Private</em></span>
-            <span class="det">Aquisição e venda discreta de aeronaves, embarcações, automóveis, relógios e arte. Atendimento mediante apresentação.</span>
-            <span class="ir">Abrir o arquivo</span>
-          </a>
-          <a class="divisao" href="/export/">
-            <span class="rotulo">Ref. AP/EXP</span>
-            <span class="nome">Aethelred <em>Export</em></span>
-            <span class="det">Estruturação comercial e validação documental para operações internacionais de exportação e importação.</span>
-            <span class="ir">Ver a divisão</span>
-          </a>
-        </div>
+    <section class="faixa escuro" aria-labelledby="t-acesso">
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=1400&q=75&auto=format&fit=crop" alt=""></figure>
+      <div class="texto">
+        <span class="rot">07 · Acesso estratégico</span>
+        <h2 id="t-acesso">E tudo o que <em>não cabe</em> numa lista.</h2>
+        <p>Boa parte do que fazemos não tem categoria. Uma apresentação a alguém difícil de alcançar, um comprador para algo que ainda não está à venda, um parceiro para um projeto que precisa da pessoa certa.</p>
+        <ul class="itens">
+          <li>Quero encontrar algo específico</li>
+          <li>Preciso chegar a uma pessoa ou empresa</li>
+          <li>Tenho uma oportunidade para apresentar</li>
+        </ul>
+        <a class="btn" href="#conversa" data-assunto="Uma conexão específica">Apresentar uma demanda</a>
       </div>
     </section>
 
     <section class="secao" id="metodo" aria-labelledby="t-metodo">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§3</span>
-          <h2 class="rotulo" id="t-metodo" style="color: var(--tinta)">Método</h2>
-          <span class="rotulo">Fls. 04</span>
-        </div>
-        <div class="conteudo metodo">
-          <p class="lead">O trabalho começa quando existe uma oportunidade concreta, mas ainda falta organizar a mesa: quem compra, quem representa, quais documentos existem e qual caminho comercial faz sentido.</p>
-          <ol class="passos">
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">3.1</span> <em>Contexto.</em> Produto, objetivo, contraparte, prazo e documentação disponível.</span></li>
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">3.2</span> <em>Filtro.</em> Autoridade de quem fala, canal oficial, coerência dos documentos e seriedade comercial.</span></li>
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">3.3</span> <em>Estrutura.</em> Mensagem, papéis, próximos passos e o encaminhamento certo.</span></li>
-          </ol>
-        </div>
+      <div class="lado"><span class="rot">Como trabalhamos</span><h2 id="t-metodo">Três passos, nenhum atalho.</h2></div>
+      <div>
+        <ol class="colunas passos sem-margem">
+          <li class="rv"><span class="num">1</span><h3>Uma conversa</h3><p>Você conta o que procura, quer vender ou precisa resolver. Nenhum documento é pedido nesta etapa.</p></li>
+          <li class="rv"><span class="num">2</span><h3>Busca reservada</h3><p>Consultamos nossa rede sem expor seu nome e trazemos apenas o que faz sentido para o seu caso.</p></li>
+          <li class="rv"><span class="num">3</span><h3>Apresentação e fechamento</h3><p>Validamos as partes e os documentos, formalizamos o mandato e acompanhamos até a conclusão.</p></li>
+        </ol>
+        <p class="lema rv">Antes de executar, validar.</p>
       </div>
     </section>
 
-    <section class="secao" id="contato" aria-labelledby="t-contato" style="border-bottom: 0">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§4</span>
-          <h2 class="rotulo" id="t-contato" style="color: var(--tinta)">Contato</h2>
-          <span class="rotulo">Fls. 05</span>
-          <p class="nota-lateral">No primeiro contato, não envie contratos, passaportes ou dados bancários. Eles são pedidos na etapa certa. Documentos de LOI seguem o padrão da Aethelred Export.</p>
-        </div>
-        <div class="conteudo">
-          <p class="contato-texto">Para iniciar uma conversa, envie o contexto da demanda, as partes envolvidas, os documentos que existem e o objetivo comercial.</p>
-          <dl class="contatos">
-            <div><dt>Institucional</dt><dd><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></dd></div>
-            <div><dt>Comercial</dt><dd><a href="mailto:comercial@aethelred.com.br">comercial@aethelred.com.br</a></dd></div>
-            <div><dt>Ativos de alto valor</dt><dd><a href="/private/#solicitacao">Formulário AP-05, na Aethelred Private</a></dd></div>
-            <div><dt>Exportação</dt><dd><a href="/export/">Aethelred Export</a></dd></div>
-          </dl>
-          <div class="contato-acoes">
-            <a class="acao cheia" href="mailto:contato@aethelred.com.br?subject=Contato%20institucional%20%C2%B7%20Aethelred%20Partners">Enviar contexto</a>
-          </div>
-        </div>
+    <section class="divisoes" aria-label="Divisões">
+      <a class="divisao" href="/private/"><span class="rot">Divisão</span><h3>Aethelred Private</h3><p>Compra e venda reservada de ativos de alto valor para pessoas, famílias e seus representantes.</p><span class="ir">Conhecer →</span></a>
+      <a class="divisao" href="/export/"><span class="rot">Divisão</span><h3>Aethelred Export</h3><p>Estruturação comercial e validação de contrapartes em operações internacionais.</p><span class="ir">Conhecer →</span></a>
+    </section>
+
+    <section class="conversa" id="conversa" aria-labelledby="t-conversa">
+      <div class="chamada">
+        <span class="rot">Contato</span>
+        <h2 id="t-conversa">Iniciar uma <em>conversa.</em></h2>
+        <p>Não é preciso indicação nem cadastro. Diga em poucas linhas o que você tem em mente; o resto conversamos.</p>
+        <ul class="garantias">
+          <li>Quem responde é uma pessoa da Aethelred.</li>
+          <li>Nenhum documento é pedido no primeiro contato.</li>
+          <li>Seu contato não é compartilhado com terceiros.</li>
+          <li>Ou escreva direto: <a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></li>
+        </ul>
       </div>
+      <form class="form" data-conversa data-origem="Aethelred Partners" data-email="contato@aethelred.com.br" novalidate>
+        <fieldset>
+          <legend>O que você procura</legend>
+          <div class="intencoes">
+            <input type="radio" name="assunto" id="a1" value="Adquirir um ativo"><label for="a1">Adquirir um ativo</label>
+            <input type="radio" name="assunto" id="a2" value="Vender um ativo"><label for="a2">Vender um ativo</label>
+            <input type="radio" name="assunto" id="a3" value="Encontrar uma oportunidade"><label for="a3">Encontrar uma oportunidade</label>
+            <input type="radio" name="assunto" id="a4" value="Uma conexão específica"><label for="a4">Uma conexão específica</label>
+            <input type="radio" name="assunto" id="a5" value="Apresentar uma oportunidade"><label for="a5">Apresentar uma oportunidade</label>
+            <input type="radio" name="assunto" id="a6" value="Propor uma parceria"><label for="a6">Propor uma parceria</label>
+            <input type="radio" name="assunto" id="a7" value="Outro assunto"><label for="a7">Outro assunto</label>
+          </div>
+        </fieldset>
+        <div class="duas">
+          <div><label class="l" for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="name"></div>
+          <div><label class="l" for="contato">E-mail ou telefone</label><input type="text" id="contato" name="contato" autocomplete="email"></div>
+        </div>
+        <div><label class="l" for="mensagem">Em poucas palavras <span class="opc">(opcional)</span></label><textarea id="mensagem" name="mensagem"></textarea></div>
+        <div class="envio">
+          <button class="btn cheio" type="submit">Enviar por e-mail →</button>
+          <button class="btn" type="button" data-canal="whatsapp" hidden>Enviar pelo WhatsApp</button>
+        </div>
+        <p class="aviso" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
-  <p class="fim container" aria-hidden="true">FIM DO DOCUMENTO</p>
-
   <footer class="rodape">
-    <div class="container">
-      <span>AETHELRED PARTNERS LTDA · BRASÍLIA/DF</span>
-      <nav aria-label="Rodapé"><a href="/private/">AETHELRED PRIVATE</a><a href="/export/">AETHELRED EXPORT</a><span>05 FOLHAS</span></nav>
+    <div class="alto">
+      <span class="logo" role="img" aria-label="Aethelred Partners"></span>
+      <nav aria-label="Rodapé">
+        <div><span class="rot">Divisões</span><a href="/private/">Aethelred Private</a><a href="/export/">Aethelred Export</a></div>
+        <div><span class="rot">Contato</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a><a href="#conversa">Iniciar uma conversa</a></div>
+      </nav>
     </div>
+    <div class="baixo"><span>Aethelred Partners</span><span>Private · Export</span></div>
   </footer>
 </body>
 </html>

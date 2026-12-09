@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aethelred Private — Aquisição e venda discreta de ativos de alto valor</title>
-  <meta name="description" content="Aquisição e venda discreta de aeronaves, embarcações, automóveis, relógios e arte. Sem anúncio público, com compradores verificados e apresentação sob NDA.">
+  <title>Aethelred Private — Aquisição e venda reservada de ativos de alto valor</title>
+  <meta name="description" content="Aethelred Private: compra, venda e busca reservada de aeronaves, embarcações, automóveis de coleção, relógios, arte e imóveis, para pessoas, famílias e seus representantes.">
   <meta name="theme-color" content="#F5F1E8">
   <link rel="canonical" href="https://aethelred.com.br/private/">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Aethelred Partners">
-  <meta property="og:title" content="Aethelred Private — O que tem valor raramente está anunciado.">
-  <meta property="og:description" content="Aquisição e venda discreta de ativos de alto valor, mediante apresentação.">
+  <meta property="og:title" content="Aethelred Private — Aquisição e venda, longe do anúncio.">
+  <meta property="og:description" content="Compra, venda e busca reservada de ativos de alto valor, sem expor o seu nome nem a negociação.">
   <meta property="og:url" content="https://aethelred.com.br/private/">
   <meta property="og:image" content="https://aethelred.com.br/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,328 +21,236 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/assets/css/base.css">
   <style>
-    /* Aethelred Private — só o que é desta página. O comum fica em /assets/css/base.css. */
-    .abertura .carimbo { flex: 0 0 auto; transform: rotate(-8deg); font-size: 13px; line-height: 1.7; filter: url(#tinta); }
-    .abertura .carimbo small { display: block; font-size: 12px; letter-spacing: .16em; }
-
-    .categorias { border-top: var(--linha); }
-    .categoria { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 32px; padding: 22px 0; border-bottom: 1px dotted rgba(26,22,20,.45); }
-    .categoria:last-child { border-bottom: 0; }
-    .categoria .cod { width: 40px; font-family: var(--mono); font-size: .8125rem; color: var(--grafite); }
-    .categoria .nome { flex: 1 1 280px; font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.375rem); font-weight: 400; line-height: 1.15; }
-    .categoria .det { flex: 1 1 260px; font-size: 1.0625rem; color: var(--grafite); }
-
-    .registro { overflow-x: auto; }
-    .registro table { width: 100%; min-width: 640px; font-family: var(--mono); font-size: .8125rem; text-align: left; }
-    .registro th { padding: 12px 8px; border-top: var(--linha); border-bottom: var(--linha); font-weight: 400; font-size: var(--t-rotulo); letter-spacing: .1em; color: var(--grafite); }
-    .registro td { padding: 22px 8px; border-bottom: var(--linha); vertical-align: baseline; }
-    .registro td.vazio { font-family: var(--serif); font-size: 1.1875rem; color: var(--tinta); }
-    .registro + p { margin-top: 20px; max-width: 40em; }
-    /* Formulário AP-05 */
-    .formulario { position: relative; max-width: 820px; border: var(--linha); background: var(--papel-2); }
-    .formulario .topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 14px 24px; border-bottom: var(--linha); }
-    .formulario .campos { padding: 32px 24px; display: flex; flex-direction: column; gap: 28px; }
-    .formulario .campo input, .formulario .campo select, .formulario .campo textarea { background: transparent; padding: 8px 0; font-size: 1.25rem; }
-    .formulario .campo textarea { font-size: 1.0625rem; min-height: 96px; }
-    .formulario .ajuda { font-size: var(--t-nota); color: var(--grafite); }
-    fieldset { margin: 0; padding: 0; border: 0; }
-    legend { padding: 0; margin-bottom: 8px; font-family: var(--mono); font-size: var(--t-rotulo); letter-spacing: .1em; text-transform: uppercase; color: var(--grafite); }
-    .opcoes { display: flex; flex-wrap: wrap; gap: 0 32px; font-size: 1.1875rem; }
-    .opcoes label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
-    .opcoes input { width: 18px; height: 18px; accent-color: var(--tinta); }
-    .formulario .rodape-form { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 8px; }
-    .erro-form { color: var(--selo); font-size: var(--t-nota); }
-    .protocolo {
-      position: absolute; right: 7%; top: 28%; z-index: 2; padding: 6px; border: 3px solid var(--selo); color: var(--selo);
-      pointer-events: none; mix-blend-mode: multiply; filter: url(#tinta); animation: carimbar .45s cubic-bezier(.2,.7,.2,1) both;
-    }
-    .protocolo > div { padding: 14px 24px; border: 1px solid var(--selo); font-family: var(--mono); text-align: center; line-height: 1.6; }
-    .protocolo strong { display: block; font-size: 1.375rem; font-weight: 500; letter-spacing: .24em; }
-    .protocolo span { font-size: var(--t-rotulo); letter-spacing: .14em; }
-    @keyframes carimbar { 0% { opacity: 0; transform: rotate(7deg) scale(1.5); } 70% { opacity: .95; transform: rotate(7deg) scale(.97); } 100% { opacity: .92; transform: rotate(7deg) scale(1); } }
-
-    @media (max-width: 720px) {
-      .registro table { min-width: 0; }
-      .registro th { padding: 12px 6px 12px 0; }
-      .abertura .carimbo { transform: rotate(-6deg); }
-      .protocolo { right: 4%; top: 12%; }
-    }
+    /* Private: perfis de cliente e bloco da folha reservada */
+    .perfis a { text-decoration: none; display: block; }
+    .perfis a:hover h3 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    .perfis .ir { display: inline-block; margin-top: 16px; font: 500 .7rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--tinta); }
+    .reserva { padding: var(--sec) var(--m); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--m); align-items: center; }
+    .reserva h2 { font-size: clamp(2.2rem, 1.2rem + 3vw, 4.2rem); line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 28px; }
+    .reserva h2 em { color: var(--champanhe); }
+    .reserva p { color: var(--claro-80); max-width: 30em; margin: 0 0 18px; }
+    .reserva .nota-f { font: 400 .7rem var(--mono); letter-spacing: .08em; color: var(--claro-80); margin-top: 14px; text-align: right; }
+    @media (max-width: 960px) { .reserva { grid-template-columns: 1fr; } .reserva .nota-f { text-align: left; } }
   </style>
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <svg class="grao" aria-hidden="true" focusable="false">
-    <filter id="grao-f"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter>
-    <filter id="tinta" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7" result="n"></feTurbulence><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in" result="c"></feComposite><feDisplacementMap in="c" in2="n" scale="1.8"></feDisplacementMap></filter>
-    <rect width="100%" height="100%" filter="url(#grao-f)"></rect>
-  </svg>
 
-  <header class="cabecalho">
-    <div class="container">
-      <a class="assinatura" href="/"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
-      <nav aria-label="Principal">
-        <ul class="menu">
-          <li><a href="/private/" aria-current="page">PRIVATE</a></li>
-          <li><a href="/export/">EXPORT</a></li>
-          <li><a href="#solicitacao">CONTATO</a></li>
-        </ul>
-      </nav>
-    </div>
+  <header class="topo">
+    <a class="marca" href="/" aria-label="Aethelred Partners, início"><span class="simbolo" aria-hidden="true"></span>AETHELRED PARTNERS</a>
+    <nav class="menu" aria-label="Principal">
+      <a href="/private/" aria-current="page">Private</a>
+      <a href="/export/">Export</a>
+      <a href="#como">Como trabalhamos</a>
+      <a class="btn" href="#conversa">Conversar</a>
+    </nav>
   </header>
-  <nav class="indice" aria-label="Seções desta página">
-    <div class="container">
-      <ol>
-        <li><a href="#objeto">§1 Objeto</a></li>
-        <li><a href="#categorias">§2 Categorias</a></li>
-        <li><a href="#registro">§3 Registro</a></li>
-        <li><a href="#procedimento">§4 Procedimento</a></li>
-        <li><a href="#solicitacao">§5 Solicitação</a></li>
-      </ol>
-      <span class="rotulo circulacao">Ref. AP/PRV · Circulação mediante apresentação</span>
-    </div>
-  </nav>
 
   <main id="conteudo">
-    <section class="abertura" aria-labelledby="titulo">
-      <span class="marca-dagua" aria-hidden="true"></span>
-      <div class="container">
-        <div class="folha rotulo"><span>Documento nº 01 — Apresentação</span><span>Fls. 01</span></div>
-        <div class="titulo-linha">
-          <h1 id="titulo">O que tem valor raramente está <em>anunciado.</em></h1>
-          <div class="carimbo" aria-hidden="true"><span>Mediante<br>apresentação<small>Aethelred · BSB</small></span></div>
+    <section class="abertura">
+      <div class="texto">
+        <span class="rot">Aethelred Private</span>
+        <h1>Aquisição e venda, <em>longe do anúncio.</em></h1>
+        <p>A Private atende pessoas, famílias e seus representantes que querem comprar, vender ou encontrar um ativo de alto valor sem expor o nome nem a negociação.</p>
+        <div class="acoes">
+          <a class="btn cheio" href="#conversa">Iniciar uma conversa</a>
+          <a class="btn" href="#mercados">Ver os mercados</a>
         </div>
-        <div class="corpo">
-          <dl class="ficha">
-            <dt>EMITENTE</dt><dd>Aethelred Partners LTDA</dd>
-            <dt>DATA</dt><dd id="data-hoje">Brasília</dd>
-            <dt>DESTINO</dt><dd>Mediante apresentação</dd>
-            <dt>USO</dt><dd>Restrito</dd>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=1800&q=75&auto=format&fit=crop" alt="" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="secao" aria-labelledby="t-perfis">
+      <div class="lado"><span class="rot">Para quem</span><h2 id="t-perfis">Três pontos de partida.</h2></div>
+      <div>
+        <p class="declaracao rv">Quem compra, quem vende e quem procura algo que <em>ainda não tem nome.</em></p>
+        <ul class="colunas perfis">
+          <li class="rv"><a href="#conversa" data-assunto="Adquirir um ativo"><span class="rot">I</span><h3>Para quem compra</h3><p>Buscamos o ativo certo, inclusive os que não estão à venda, e negociamos em seu nome.</p><span class="ir">Quero adquirir →</span></a></li>
+          <li class="rv"><a href="#conversa" data-assunto="Vender um ativo"><span class="rot">II</span><h3>Para quem vende</h3><p>Apresentamos o ativo a compradores qualificados, sem anúncio público e sem expor o proprietário.</p><span class="ir">Quero vender →</span></a></li>
+          <li class="rv"><a href="#conversa" data-assunto="Encontrar algo específico"><span class="rot">III</span><h3>Para quem procura</h3><p>Uma peça rara, um contato, uma oportunidade: partimos da sua descrição e voltamos com o que encontrarmos.</p><span class="ir">Tenho uma busca →</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="universos" id="mercados" style="padding-bottom:0">
+      <div class="cab rv">
+        <div><span class="rot">Mercados</span><h2>Onde atuamos</h2></div>
+        <p>As imagens ilustram cada universo. Não são ofertas nem ativos em carteira.</p>
+      </div>
+    </div>
+
+    <div class="sequencia">
+      <article class="item" id="aviacao">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1566212775038-532d06eda485?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+        <div class="rv">
+          <span class="n">01</span>
+          <h2>Aviação executiva</h2>
+          <p>Jatos e turboélices executivos. Buscamos a aeronave adequada ao seu uso, inclusive as que o proprietário não colocou à venda, e apresentamos a sua a compradores qualificados sem anúncio público.</p>
+          <p>Histórico, documentação e inspeção vêm antes de qualquer proposta.</p>
+          <div class="modos">Compra · Venda · Busca</div>
+        </div>
+      </article>
+      <article class="item" id="nautica">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+        <div class="rv">
+          <span class="n">02</span>
+          <h2>Náutica</h2>
+          <p>Iates a motor e a vela, de proprietário a proprietário. Organizamos a venda reservada, a busca por um modelo específico e a conversa entre as partes, com os especialistas certos ao lado.</p>
+          <div class="modos">Compra · Venda · Busca</div>
+        </div>
+      </article>
+      <article class="item" id="automoveis">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+        <div class="rv">
+          <span class="n">03</span>
+          <h2>Automóveis de coleção</h2>
+          <p>Clássicos, séries limitadas e modelos especiais. Procedência, originalidade e documentação vêm antes do preço.</p>
+          <div class="modos">Compra · Venda · Busca</div>
+        </div>
+      </article>
+      <article class="item" id="relojoaria">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1712890933285-7a4371686947?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+        <div class="rv">
+          <span class="n">04</span>
+          <h2>Relojoaria e joalheria</h2>
+          <p>Peças de alta relojoaria, edições difíceis de encontrar e joias de coleção. Autenticidade e procedência são verificadas antes de qualquer apresentação.</p>
+          <div class="modos">Compra · Venda · Busca</div>
+        </div>
+      </article>
+      <article class="item" id="arte">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+        <div class="rv">
+          <span class="n">05</span>
+          <h2>Arte e colecionáveis</h2>
+          <p>Obras, peças e coleções privadas, inteiras ou em parte. A venda reservada evita expor a obra e o colecionador.</p>
+          <div class="modos">Compra · Venda · Busca</div>
+        </div>
+      </article>
+      <article class="item" id="imoveis">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+        <div class="rv">
+          <span class="n">06</span>
+          <h2>Imóveis excepcionais</h2>
+          <p>Residências e propriedades que raramente chegam a um anúncio. Atuamos na conexão entre as partes, ao lado de corretores credenciados quando a transação exige.</p>
+          <div class="modos">Compra · Venda · Busca</div>
+        </div>
+      </article>
+    </div>
+
+    <section class="faixa escuro" id="acesso" aria-labelledby="t-acesso">
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=1400&q=75&auto=format&fit=crop" alt=""></figure>
+      <div class="texto">
+        <span class="rot">07 · Acesso estratégico</span>
+        <h2 id="t-acesso">E tudo o que <em>não cabe</em> numa lista.</h2>
+        <p>Nem toda demanda tem categoria. Uma apresentação a alguém difícil de alcançar, um comprador para algo que ainda não está à venda, um parceiro para um projeto que precisa da pessoa certa.</p>
+        <p>Se você não encontrou o seu caso acima, é provável que ele esteja aqui.</p>
+        <a class="btn" href="#conversa" data-assunto="Uma conexão específica" data-categoria="Acesso estratégico">Apresentar uma demanda</a>
+      </div>
+    </section>
+
+    <section class="secao" id="como" aria-labelledby="t-como">
+      <div class="lado"><span class="rot">Como trabalhamos</span><h2 id="t-como">Três passos, nenhum atalho.</h2></div>
+      <div>
+        <ol class="colunas passos sem-margem">
+          <li class="rv"><span class="num">1</span><h3>Uma conversa</h3><p>Você conta o que procura ou quer vender. Nenhum documento é pedido nesta etapa.</p></li>
+          <li class="rv"><span class="num">2</span><h3>Busca reservada</h3><p>Consultamos nossa rede sem expor seu nome. Você só é apresentado a alguém quando autoriza.</p></li>
+          <li class="rv"><span class="num">3</span><h3>Validação e fechamento</h3><p>Conferimos partes, ativo e documentos, formalizamos o mandato e acompanhamos até a conclusão.</p></li>
+        </ol>
+        <p class="lema rv">Antes de executar, validar.</p>
+      </div>
+    </section>
+
+    <section class="reserva escuro" aria-labelledby="t-reserva">
+      <div>
+        <span class="rot">Confidencialidade</span>
+        <h2 id="t-reserva">O rigor fica <em>do nosso lado.</em></h2>
+        <p>Depois da primeira conversa, cada negociação ganha um dossiê próprio: referência, acordo de confidencialidade, mandato e validação das partes.</p>
+        <p>Você não precisa preparar nada disso para começar. Pedimos cada documento no momento em que ele passa a ser necessário.</p>
+      </div>
+      <div class="rv">
+        <div class="folha" aria-label="Exemplo ilustrativo de folha de rosto de um dossiê">
+          <div class="topo-f"><span>Aethelred Private · Dossiê</span><span>Fls. 01</span></div>
+          <dl>
+            <dt>Referência</dt><dd>AP-AV-[nº]</dd>
+            <dt>Natureza</dt><dd>Aquisição</dd>
+            <dt>Ativo</dt><dd><span class="tarja" style="width:9em" aria-label="Dado reservado"></span></dd>
+            <dt>Contraparte</dt><dd><span class="tarja" style="width:11em" aria-label="Dado reservado"></span></dd>
+            <dt>Valor</dt><dd><span class="tarja" style="width:6em" aria-label="Dado reservado"></span></dd>
+            <dt>Situação</dt><dd>Em validação</dd>
           </dl>
-          <div class="texto">
-            <p class="lead">Aquisição e venda discreta de aeronaves, embarcações, automóveis, relógios e arte, para quem chega por apresentação.</p>
-            <div class="atalhos">
-              <a class="acao cheia" href="#solicitacao" data-natureza="aquisicao">Quero adquirir</a>
-              <a class="acao" href="#solicitacao" data-natureza="venda">Quero vender com discrição</a>
-            </div>
+          <span class="carimbo" aria-hidden="true">Reservado<br>Aethelred</span>
+        </div>
+        <p class="nota-f">Exemplo ilustrativo</p>
+      </div>
+    </section>
+
+    <section class="conversa" id="conversa" aria-labelledby="t-conversa">
+      <div class="chamada">
+        <span class="rot">Aethelred Private</span>
+        <h2 id="t-conversa">Iniciar uma <em>conversa.</em></h2>
+        <p>Não é preciso indicação nem cadastro. Diga o que você procura ou quer vender; o resto conversamos.</p>
+        <ul class="garantias">
+          <li>Quem responde é uma pessoa da Aethelred.</li>
+          <li>Nenhum documento é pedido no primeiro contato.</li>
+          <li>Seu contato não é compartilhado com terceiros.</li>
+          <li>Ou escreva direto: <a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></li>
+        </ul>
+      </div>
+      <form class="form" data-conversa data-origem="Aethelred Private" data-email="contato@aethelred.com.br" novalidate>
+        <fieldset>
+          <legend>O que você procura</legend>
+          <div class="intencoes">
+            <input type="radio" name="assunto" id="a1" value="Adquirir um ativo"><label for="a1">Adquirir um ativo</label>
+            <input type="radio" name="assunto" id="a2" value="Vender um ativo"><label for="a2">Vender um ativo</label>
+            <input type="radio" name="assunto" id="a3" value="Encontrar algo específico"><label for="a3">Encontrar algo específico</label>
+            <input type="radio" name="assunto" id="a4" value="Uma conexão específica"><label for="a4">Uma conexão específica</label>
+            <input type="radio" name="assunto" id="a5" value="Outro assunto"><label for="a5">Outro assunto</label>
           </div>
+        </fieldset>
+        <div>
+          <label class="l" for="categoria">Mercado <span class="opc">(opcional)</span></label>
+          <select id="categoria" name="categoria">
+            <option value="">Ainda não sei</option>
+            <option>Aviação executiva</option>
+            <option>Náutica</option>
+            <option>Automóveis de coleção</option>
+            <option>Relojoaria e joalheria</option>
+            <option>Arte e colecionáveis</option>
+            <option>Imóveis excepcionais</option>
+            <option>Acesso estratégico</option>
+          </select>
         </div>
-      </div>
-    </section>
-
-    <section class="secao" id="objeto" aria-labelledby="t-objeto">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§1</span>
-          <h2 class="rotulo" id="t-objeto" style="color: var(--tinta)">Objeto</h2>
-          <span class="rotulo">Fls. 02</span>
+        <div class="duas">
+          <div><label class="l" for="nome">Nome</label><input type="text" id="nome" name="nome" autocomplete="name"></div>
+          <div><label class="l" for="contato">E-mail ou telefone</label><input type="text" id="contato" name="contato" autocomplete="email"></div>
         </div>
-        <div class="conteudo">
-          <ol class="clausulas">
-            <li><span class="num">1.1</span><span><em>Aquisição.</em> Localizamos o ativo certo, inclusive o que não está à venda publicamente, e conduzimos a negociação até o fechamento.</span></li>
-            <li><span class="num">1.2</span><span><em>Venda discreta.</em> O ativo é apresentado sob NDA apenas a compradores verificados. Sem anúncio público.</span></li>
-            <li><span class="num">1.3</span><span><em>Acesso.</em> Artistas, projetos e experiências para marcas, empresas e colecionadores.</span></li>
-          </ol>
+        <div><label class="l" for="mensagem">Em poucas palavras <span class="opc">(opcional)</span></label><textarea id="mensagem" name="mensagem"></textarea></div>
+        <div class="envio">
+          <button class="btn cheio" type="submit">Enviar por e-mail →</button>
+          <button class="btn" type="button" data-canal="whatsapp" hidden>Enviar pelo WhatsApp</button>
         </div>
-      </div>
-    </section>
-
-    <section class="secao" id="categorias" aria-labelledby="t-categorias">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§2</span>
-          <h2 class="rotulo" id="t-categorias" style="color: var(--tinta)">Categorias</h2>
-          <span class="rotulo">Fls. 03</span>
-        </div>
-        <div class="conteudo categorias">
-          <div class="categoria"><span class="cod">AV</span><span class="nome">Aviação executiva</span><span class="det">Busca, inspeção pré-compra, escrow.</span></div>
-          <div class="categoria"><span class="cod">NA</span><span class="nome">Náutica</span><span class="det">Vistoria, co-corretagem internacional.</span></div>
-          <div class="categoria"><span class="cod">AU</span><span class="nome">Automóveis de coleção</span><span class="det">Procedência, histórico, importação.</span></div>
-          <div class="categoria"><span class="cod">RL</span><span class="nome">Alta relojoaria</span><span class="det">Autenticação independente.</span></div>
-          <div class="categoria"><span class="cod">AE</span><span class="nome">Arte e entretenimento</span><span class="det">Artistas, projetos, experiências.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao" id="registro" aria-labelledby="t-registro">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§3</span>
-          <h2 class="rotulo" id="t-registro" style="color: var(--tinta)">Registro de oportunidades</h2>
-          <span class="rotulo">Fls. 04</span>
-          <p class="nota-lateral">Publicado somente com mandato assinado do proprietário. Dados que identificam o ativo ficam ocultos até a verificação e o NDA.</p>
-        </div>
-        <div class="conteudo">
-          <div class="registro">
-            <table>
-              <thead>
-                <tr><th scope="col">REF.</th><th scope="col">CATEGORIA</th><th scope="col">DESCRIÇÃO</th><th scope="col">SITUAÇÃO</th></tr>
-              </thead>
-              <tbody>
-                <tr><td colspan="4" class="vazio">Nenhum ativo em circulação pública nesta data.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="nota grafite">Novos mandatos são apresentados primeiro a quem já tem cadastro verificado. Para entrar na lista, faça a solicitação abaixo.</p>
-          <p style="margin-top: 16px"><a class="acao" href="#solicitacao" data-natureza="aquisicao">Solicitar acesso ao registro</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao" id="procedimento" aria-labelledby="t-procedimento">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§4</span>
-          <h2 class="rotulo" id="t-procedimento" style="color: var(--tinta)">Procedimento</h2>
-          <span class="rotulo">Fls. 05</span>
-        </div>
-        <div class="conteudo" style="display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: flex-start">
-          <ol class="passos">
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.1</span> Conversa reservada: objetivo, prazo e quem decide.</span></li>
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.2</span> Verificação de identidade, procedência e contraparte.</span></li>
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.3</span> Apresentação sob NDA, somente do que passou pelo filtro.</span></li>
-            <li><span class="caixa" aria-hidden="true"></span><span><span class="num">4.4</span> Fechamento assistido: contratos, inspeções e escrow.</span></li>
-          </ol>
-          <p class="lema">Antes de executar, validar.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="secao" id="solicitacao" aria-labelledby="t-solicitacao" style="border-bottom: 0">
-      <div class="container">
-        <div class="rubrica">
-          <span class="paragrafo" aria-hidden="true">§5</span>
-          <h2 class="rotulo" id="t-solicitacao" style="color: var(--tinta)">Solicitação</h2>
-          <span class="rotulo">Fls. 06</span>
-          <p class="nota-lateral">Nada do que você preenche fica salvo neste site. O formulário apenas monta a mensagem para envio.</p>
-        </div>
-        <div class="conteudo">
-          <form class="formulario" id="form-ap05" novalidate>
-            <div class="protocolo" id="protocolo" hidden aria-hidden="true"><div><strong>PROTOCOLADO</strong><span id="protocolo-num"></span></div></div>
-            <div class="topo rotulo"><span style="color: var(--tinta)">Formulário AP-05 · Solicitação de conversa</span><span>Atendimento mediante apresentação</span></div>
-            <div class="campos">
-              <div class="campo">
-                <label for="f-nome">Nome completo</label>
-                <input id="f-nome" name="nome" type="text" autocomplete="name" required>
-              </div>
-              <fieldset>
-                <legend>Natureza da consulta</legend>
-                <div class="opcoes">
-                  <label><input type="checkbox" name="natureza" value="Aquisição" id="n-aquisicao">Aquisição</label>
-                  <label><input type="checkbox" name="natureza" value="Venda discreta" id="n-venda">Venda discreta</label>
-                  <label><input type="checkbox" name="natureza" value="Acesso" id="n-acesso">Acesso</label>
-                </div>
-              </fieldset>
-              <div class="campo">
-                <label for="f-categoria">Categoria</label>
-                <select id="f-categoria" name="categoria">
-                  <option value="">Selecione</option>
-                  <option>Aviação executiva</option>
-                  <option>Náutica</option>
-                  <option>Automóveis de coleção</option>
-                  <option>Alta relojoaria</option>
-                  <option>Arte e entretenimento</option>
-                  <option>Outra</option>
-                </select>
-              </div>
-              <div class="campo">
-                <label for="f-apresentado">Apresentado por</label>
-                <input id="f-apresentado" name="apresentado" type="text" aria-describedby="ajuda-apresentado">
-                <span class="ajuda" id="ajuda-apresentado">Nome de quem indicou. Se ninguém indicou, diga como chegou até nós.</span>
-              </div>
-              <div class="campo">
-                <label for="f-obs">Observação (opcional)</label>
-                <textarea id="f-obs" name="obs" aria-describedby="ajuda-obs"></textarea>
-                <span class="ajuda" id="ajuda-obs">Sem dados do ativo, valores ou documentos nesta etapa.</span>
-              </div>
-              <fieldset id="canal-campo">
-                <legend>Enviar por</legend>
-                <div class="opcoes" id="canais">
-                  <label id="canal-wa-label"><input type="radio" name="canal" value="whatsapp" id="canal-wa">WhatsApp</label>
-                  <label><input type="radio" name="canal" value="email" id="canal-email" checked>E-mail</label>
-                </div>
-              </fieldset>
-              <p class="erro-form" id="erro-form" role="alert"></p>
-              <div class="rodape-form">
-                <span class="rotulo" id="recebido">Recebido em ___ / ___ / ______</span>
-                <button class="acao cheia" type="submit" id="enviar">Protocolar solicitação</button>
-              </div>
-            </div>
-          </form>
-          <noscript><p class="nota" style="margin-top: 16px">Sem JavaScript, escreva para <a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a>.</p></noscript>
-        </div>
-      </div>
+        <p class="aviso" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
-  <p class="fim container" aria-hidden="true">FIM DO DOCUMENTO</p>
-
   <footer class="rodape">
-    <div class="container">
-      <span>AETHELRED PARTNERS LTDA · BRASÍLIA/DF · ESTE DOCUMENTO NÃO CONSTITUI OFERTA</span>
-      <nav aria-label="Rodapé"><a href="/">INÍCIO</a><a href="/export/">AETHELRED EXPORT</a><span>06 FOLHAS</span></nav>
+    <div class="alto">
+      <span class="logo" role="img" aria-label="Aethelred Partners"></span>
+      <nav aria-label="Rodapé">
+        <div><span class="rot">Aethelred</span><a href="/">Início</a><a href="/private/">Aethelred Private</a><a href="/export/">Aethelred Export</a></div>
+        <div><span class="rot">Contato</span><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a><a href="#conversa">Iniciar uma conversa</a></div>
+      </nav>
     </div>
+    <div class="baixo"><span>Aethelred Partners</span><span>Private · Export</span></div>
   </footer>
-
-  <script>
-    (function () {
-      // Contatos da Private. Preencher o WhatsApp com DDI e DDD, só números (ex.: 5561999999999).
-      var WHATSAPP = '';
-      var EMAIL = 'contato@aethelred.com.br';
-
-      var meses = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN', 'JUL', 'AGO', 'SET', 'OUT', 'NOV', 'DEZ'];
-      var d = new Date();
-      var hoje = String(d.getDate()).padStart(2, '0') + ' ' + meses[d.getMonth()] + ' ' + d.getFullYear();
-      document.getElementById('data-hoje').textContent = hoje;
-
-      if (!WHATSAPP) {
-        document.getElementById('canal-campo').hidden = true;
-      } else {
-        document.getElementById('canal-wa').checked = true;
-      }
-
-      document.querySelectorAll('[data-natureza]').forEach(function (a) {
-        a.addEventListener('click', function () {
-          var alvo = document.getElementById(a.dataset.natureza === 'venda' ? 'n-venda' : 'n-aquisicao');
-          if (alvo) alvo.checked = true;
-        });
-      });
-
-      var form = document.getElementById('form-ap05');
-      var erro = document.getElementById('erro-form');
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        erro.textContent = '';
-        var nome = form.nome.value.trim();
-        var naturezas = Array.prototype.slice.call(form.querySelectorAll('input[name="natureza"]:checked')).map(function (i) { return i.value; });
-        if (!nome) { erro.textContent = 'Informe o nome completo.'; form.nome.focus(); return; }
-        if (!naturezas.length) { erro.textContent = 'Marque a natureza da consulta.'; document.getElementById('n-aquisicao').focus(); return; }
-
-        var proto = 'AP-' + d.getFullYear() + '-' + String(Date.now() % 10000).padStart(4, '0');
-        var linhas = [
-          'Solicitação ' + proto + ' · Aethelred Private',
-          'Nome: ' + nome,
-          'Natureza: ' + naturezas.join(', ')
-        ];
-        if (form.categoria.value) linhas.push('Categoria: ' + form.categoria.value);
-        if (form.apresentado.value.trim()) linhas.push('Apresentado por: ' + form.apresentado.value.trim());
-        if (form.obs.value.trim()) linhas.push('Observação: ' + form.obs.value.trim());
-        var texto = linhas.join('\n');
-
-        var canal = (form.querySelector('input[name="canal"]:checked') || {}).value;
-        var url = (canal === 'whatsapp' && WHATSAPP)
-          ? 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto)
-          : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Solicitação ' + proto + ' · Aethelred Private') + '&body=' + encodeURIComponent(texto);
-
-        document.getElementById('protocolo-num').textContent = proto + ' · ' + hoje;
-        document.getElementById('protocolo').hidden = false;
-        document.getElementById('recebido').textContent = 'Recebido em ' + hoje;
-        document.getElementById('enviar').textContent = 'Abrir mensagem novamente';
-        window.location.href = url;
-      });
-    })();
-  </script>
 </body>
 </html>
