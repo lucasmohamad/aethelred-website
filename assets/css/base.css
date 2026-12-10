@@ -1,7 +1,8 @@
 /* Aethelred — base comum do site. Direção A (Galeria), dez 2026.
    Manual da marca ed. 02: paleta, Newsreader + IBM Plex Mono, logo como arquivo mestre (aplicado por máscara).
    Fontes: servidas de /assets/fonts/ (licença SIL OFL; parte latina, só os pesos usados).
-   No <head> de cada página: <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+   No <head> de cada página, pré-carregar as quatro (<link rel="preload" ... as="font" type="font/woff2" crossorigin>):
+   sem isso, o título da abertura troca de fonte depois de aparecer e a página pula (CLS).
    Script comum: <script src="/assets/js/site.js?v=AAAAMMDD" defer></script>
    Ao mudar este arquivo ou o site.js, trocar o ?v= em todas as páginas: a Cloudflare e o navegador guardam a versão antiga por até 4 horas.
 */
