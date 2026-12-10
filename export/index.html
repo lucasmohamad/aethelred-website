@@ -19,11 +19,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Aethelred Export", "url": "https://aethelred.com.br/export/", "serviceType": "Estruturação comercial e validação de contrapartes em operações internacionais", "description": "Estruturação comercial e validação de contrapartes e documentos em operações internacionais de exportação e importação.", "provider": {"@type": "Organization", "name": "Aethelred Partners", "url": "https://aethelred.com.br/"}}</script>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261209b">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261210">
   <style>
     /* Export: faixa de processo em quatro etapas e bloco de envio */
     .etapas { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
@@ -31,6 +30,7 @@
     .etapas .n { color: var(--champanhe); display: block; padding: 0 0 6px; }
     .etapas strong { font-weight: 400; font-size: 1.2rem; display: block; margin-bottom: 4px; }
     .etapas p { margin: 0; font-size: .98rem; }
+    .nota-doc { margin: 32px 0 0; max-width: 34em; font: 400 .8rem/1.6 var(--mono); color: var(--grafite); }
     .envio-loi { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 40px; }
     .envio-loi p { margin: 0; color: var(--grafite); font-size: 1rem; max-width: 30em; }
     .contato-ex { padding: var(--sec) var(--m); background: var(--papel-2); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--m); }
@@ -39,8 +39,8 @@
     .contato-ex .acoes { margin-top: 36px; }
     @media (max-width: 960px) { .contato-ex { grid-template-columns: 1fr; } .etapas { grid-template-columns: 1fr; } }
   </style>
-  <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/site.js?v=20261209b" defer></script>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.aethelred)document.documentElement.classList.remove('js')},3000)</script>
+  <script src="/assets/js/site.js?v=20261210" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -50,9 +50,9 @@
     <nav class="menu" aria-label="Principal">
       <a href="/private/">Private</a>
       <a href="/export/" aria-current="page">Export</a>
-      <a href="#loi">Requisitos da LOI</a>
-      <a class="btn" href="#contato">Enviar demanda</a>
+      <a class="extra" href="#loi">Requisitos da LOI</a>
     </nav>
+    <a class="btn" href="#contato">Enviar demanda</a>
   </header>
 
   <main id="conteudo">
@@ -60,26 +60,26 @@
       <div class="texto">
         <span class="rot">Aethelred Export</span>
         <h1>Operações internacionais com <em>filtro comercial.</em></h1>
-        <p>Organizamos demandas, fornecedores e documentação para que uma oportunidade internacional só avance quando existe base real: comprador identificado, representante autorizado e documento consistente.</p>
+        <p>Organizamos demandas, fornecedores e documentação para que uma oportunidade internacional só avance quando houver base real: comprador identificado, representante autorizado e documento consistente.</p>
         <div class="acoes">
           <a class="btn cheio" href="#contato">Enviar demanda</a>
           <a class="btn" href="#loi">Requisitos da LOI</a>
         </div>
       </div>
       <figure>
-        <img src="https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=1800&q=75&auto=format&fit=crop" alt="" fetchpriority="high">
+        <img src="https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=800&q=50&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=480&q=50&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=800&q=50&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=1200&q=50&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1518527989017-5baca7a58d3c?w=1800&q=50&auto=format&fit=crop 1800w" sizes="(max-width: 960px) 100vw, 50vw" width="1200" height="900" alt="" fetchpriority="high">
       </figure>
     </section>
 
     <section class="secao" aria-labelledby="t-regra">
       <div class="lado"><span class="rot" id="t-regra">Regra comercial</span></div>
       <div>
-        <p class="declaracao rv">Antes de preço, comissão ou acesso a fornecedor, <em>validamos quem está do outro lado.</em></p>
+        <h2 class="declaracao rv">Antes de preço, comissão ou acesso a fornecedor, <em>validamos quem está do outro lado.</em></h2>
         <ul class="colunas quatro">
           <li class="rv"><span class="rot">I</span><h3>Comprador</h3><p>Identificação da contraparte e de quem responde pelo pagamento.</p></li>
-          <li class="rv"><span class="rot">II</span><h3>Representante</h3><p>Autoridade, mandato e assinatura compatível.</p></li>
+          <li class="rv"><span class="rot">II</span><h3>Representante</h3><p>Autoridade, mandato e assinatura compatível com a LOI.</p></li>
           <li class="rv"><span class="rot">III</span><h3>Produto</h3><p>Volume, destino, frequência e termos preliminares.</p></li>
-          <li class="rv"><span class="rot">IV</span><h3>Documentos</h3><p>LOI e o suporte mínimo para a avaliação comercial.</p></li>
+          <li class="rv"><span class="rot">IV</span><h3>Documentos</h3><p>A LOI (carta de intenção) e a documentação mínima de apoio à avaliação comercial.</p></li>
         </ul>
       </div>
     </section>
@@ -87,10 +87,10 @@
     <section class="secao junta" aria-labelledby="t-atuacao">
       <div class="lado"><span class="rot">Atuação</span><h2 id="t-atuacao">Menos ruído, mais <em>previsibilidade.</em></h2></div>
       <div>
-        <p class="intro rv" style="margin-bottom:48px">A Export existe para reduzir ruído em negociações internacionais e proteger o tempo, a reputação e o acesso comercial de todos os lados.</p>
+        <p class="intro rv" style="margin-bottom:48px">A Export existe para reduzir ruído em negociações internacionais e proteger o tempo, a reputação e o acesso comercial de todas as partes.</p>
         <ol class="lista">
           <li class="rv"><span class="n">01</span><h3>Demanda internacional</h3><p>Recebimento, organização e qualificação de demandas de compradores, tradings ou representantes autorizados.</p></li>
-          <li class="rv"><span class="n">02</span><h3>Fornecedores e plantas</h3><p>Encaminhamento comercial só quando a oportunidade tem documentação, seriedade e chance concreta de avanço.</p></li>
+          <li class="rv"><span class="n">02</span><h3>Fornecedores e plantas</h3><p>Encaminhamento comercial só quando a oportunidade tiver documentação, seriedade e chance concreta de avanço.</p></li>
           <li class="rv"><span class="n">03</span><h3>Documentação</h3><p>Revisão preliminar da LOI e do que é preciso para verificar autoridade, produto, destino e estrutura de pagamento.</p></li>
           <li class="rv"><span class="n">04</span><h3>Negociação</h3><p>Organização da conversa até preço, capacidade, termos, pagamento e execução.</p></li>
         </ol>
@@ -98,7 +98,7 @@
     </section>
 
     <section class="faixa escuro" aria-labelledby="t-processo">
-      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1767439302456-dcd4467bcbc6?w=1400&q=75&auto=format&fit=crop" alt=""></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1767439302456-dcd4467bcbc6?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1767439302456-dcd4467bcbc6?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1767439302456-dcd4467bcbc6?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1767439302456-dcd4467bcbc6?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1767439302456-dcd4467bcbc6?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 50vw" width="1200" height="798" alt=""></figure>
       <div class="texto">
         <span class="rot">Processo</span>
         <h2 id="t-processo">Menos promessa. <em>Mais validação.</em></h2>
@@ -117,15 +117,14 @@
       <div>
         <p class="intro rv" style="margin-bottom:48px">Documento genérico ou incompleto não basta. A LOI precisa permitir uma checagem comercial mínima antes de acionar qualquer estrutura operacional.</p>
         <ol class="lista">
-          <li class="rv"><span class="n">4.1</span><h3>Comprador e autoridade</h3><p>Comprador final ou trading, representante autorizado, função, poderes e canal oficial.</p></li>
-          <li class="rv"><span class="n">4.2</span><h3>Produto, volume e destino</h3><p>Descrição objetiva do produto, quantidade, destino, frequência esperada e termos preliminares.</p></li>
-          <li class="rv"><span class="n">4.3</span><h3>Passaporte e assinatura</h3><p>Documento do representante autorizado, com assinatura compatível com a da LOI.</p></li>
-          <li class="rv"><span class="n">4.4</span><h3>Dados bancários</h3><p>Dados da entidade que paga, para a validação mínima da estrutura financeira.</p></li>
-          <li class="rv"><span class="n">4.5</span><h3>Emissão correta</h3><p>LOI emitida para a empresa operacional adequada, conforme o grupo ligado às plantas.</p></li>
+          <li class="rv"><span class="n">01</span><h3>Comprador e autoridade</h3><p>Comprador final ou trading, representante autorizado, função, poderes e canal oficial.</p></li>
+          <li class="rv"><span class="n">02</span><h3>Produto, volume e destino</h3><p>Descrição objetiva do produto, quantidade, destino, frequência esperada e termos preliminares.</p></li>
+          <li class="rv"><span class="n">03</span><h3>Emissão correta</h3><p>LOI emitida para a empresa operacional adequada, conforme o grupo ligado às plantas.</p></li>
         </ol>
+        <p class="nota-doc rv">Documentos pessoais do representante e dados bancários não são pedidos aqui nem devem ir por e-mail. Quando a operação avançar, combinamos com você como enviá-los.</p>
         <div class="envio-loi rv">
           <a class="btn cheio" href="mailto:loi@aethelred.com.br?subject=LOI%20%C2%B7%20Aethelred%20Export">Enviar LOI</a>
-          <p>A LOI e os documentos seguem para loi@aethelred.com.br, não para o e-mail geral.</p>
+          <p>A LOI deve ser enviada para loi@aethelred.com.br, não para o contato geral.</p>
         </div>
       </div>
     </section>
@@ -134,16 +133,16 @@
       <div class="chamada">
         <span class="rot">Contato</span>
         <h2 id="t-contato">Enviar uma <em>demanda.</em></h2>
-        <p>Para a análise inicial, envie produto, volume, destino, comprador, representante autorizado e a documentação disponível.</p>
+        <p>Para a análise inicial, envie produto, volume, destino, comprador e representante autorizado. Se já houver LOI, mencione na mensagem.</p>
         <div class="acoes">
-          <a class="btn cheio" href="mailto:export@aethelred.com.br?subject=Demanda%20comercial%20%C2%B7%20Aethelred%20Export&amp;body=Produto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%2Fempresa%3A%0ARepresentante%20autorizado%3A%0ADocumentos%20dispon%C3%ADveis%3A">Enviar demanda</a>
-          <a class="btn" href="/">Aethelred Partners</a>
+          <a class="btn cheio" href="mailto:export@aethelred.com.br?subject=Demanda%20comercial%20%C2%B7%20Aethelred%20Export&amp;body=Produto%3A%0AQuantidade%3A%0ADestino%3A%0AComprador%2Fempresa%3A%0ARepresentante%20autorizado%3A%0AJ%C3%A1%20existe%20LOI%3F%3A">Enviar demanda</a>
+          <a class="btn" href="/">Voltar ao início</a>
         </div>
       </div>
       <dl class="contatos rv">
         <div><dt>Demandas</dt><dd><a href="mailto:export@aethelred.com.br">export@aethelred.com.br</a></dd></div>
-        <div><dt>LOI e documentos</dt><dd><a href="mailto:loi@aethelred.com.br">loi@aethelred.com.br</a></dd></div>
-        <div><dt>Holding</dt><dd><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></dd></div>
+        <div><dt>LOI</dt><dd><a href="mailto:loi@aethelred.com.br">loi@aethelred.com.br</a></dd></div>
+        <div><dt>Contato geral</dt><dd><a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></dd></div>
       </dl>
     </section>
   </main>

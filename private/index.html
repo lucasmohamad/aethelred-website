@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aethelred Private — Aquisição e venda reservada de ativos de alto valor</title>
-  <meta name="description" content="Aethelred Private: compra, venda e busca reservada de aeronaves, embarcações, automóveis de coleção, relógios, arte e imóveis, para pessoas, famílias e seus representantes.">
+  <meta name="description" content="Aethelred Private: compra, venda e busca reservada de aeronaves, embarcações, automóveis de coleção, relógios, joias, arte, colecionáveis e imóveis, para pessoas, famílias e seus representantes.">
   <meta name="theme-color" content="#F5F1E8">
   <link rel="canonical" href="https://aethelred.com.br/private/">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
@@ -19,11 +19,10 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Aethelred Private", "url": "https://aethelred.com.br/private/", "serviceType": "Aquisição, venda e busca reservada de ativos de alto valor", "description": "Compra, venda e busca reservada de aeronaves, embarcações, automóveis de coleção, relógios, joias, arte, colecionáveis e imóveis, para pessoas, famílias e seus representantes.", "provider": {"@type": "Organization", "name": "Aethelred Partners", "url": "https://aethelred.com.br/"}}</script>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <link rel="stylesheet" href="/assets/css/base.css?v=20261209b">
+  <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css?v=20261210">
   <style>
     /* Private: perfis de cliente e bloco da folha reservada */
     .perfis a { text-decoration: none; display: block; }
@@ -36,8 +35,8 @@
     .reserva .nota-f { font: 400 .7rem var(--mono); letter-spacing: .08em; color: var(--claro-80); margin-top: 14px; text-align: right; }
     @media (max-width: 960px) { .reserva { grid-template-columns: 1fr; } .reserva .nota-f { text-align: left; } }
   </style>
-  <script>document.documentElement.classList.add('js')</script>
-  <script src="/assets/js/site.js?v=20261209b" defer></script>
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.aethelred)document.documentElement.classList.remove('js')},3000)</script>
+  <script src="/assets/js/site.js?v=20261210" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -47,9 +46,9 @@
     <nav class="menu" aria-label="Principal">
       <a href="/private/" aria-current="page">Private</a>
       <a href="/export/">Export</a>
-      <a href="#como">Como trabalhamos</a>
-      <a class="btn" href="#conversa">Conversar</a>
+      <a class="extra" href="#como">Como trabalhamos</a>
     </nav>
+    <a class="btn" href="#conversa">Conversar</a>
   </header>
 
   <main id="conteudo">
@@ -57,14 +56,14 @@
       <div class="texto">
         <span class="rot">Aethelred Private</span>
         <h1>Aquisição e venda, <em>longe do anúncio.</em></h1>
-        <p>A Private atende pessoas, famílias e seus representantes que querem comprar, vender ou encontrar um ativo de alto valor sem expor o nome nem a negociação.</p>
+        <p>A Private atende pessoas, famílias e seus representantes que querem comprar, vender ou encontrar um ativo de alto valor sem expor o próprio nome nem a negociação.</p>
         <div class="acoes">
           <a class="btn cheio" href="#conversa">Iniciar uma conversa</a>
           <a class="btn" href="#mercados">Ver os mercados</a>
         </div>
       </div>
       <figure>
-        <img src="https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=1800&q=75&auto=format&fit=crop" alt="" fetchpriority="high">
+        <img src="https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1506967534058-2dc0162a83d6?w=1800&q=60&auto=format&fit=crop 1800w" sizes="(max-width: 960px) 100vw, 50vw" width="1200" height="798" alt="" fetchpriority="high">
       </figure>
     </section>
 
@@ -73,9 +72,9 @@
       <div>
         <p class="declaracao rv">Quem compra, quem vende e quem procura algo que <em>ainda não tem nome.</em></p>
         <ul class="colunas perfis">
-          <li class="rv"><a href="#conversa" data-assunto="Adquirir um ativo"><span class="rot">I</span><h3>Para quem compra</h3><p>Buscamos o ativo certo, inclusive os que não estão à venda, e negociamos em seu nome.</p><span class="ir">Quero adquirir →</span></a></li>
+          <li class="rv"><a href="#conversa" data-assunto="Adquirir um ativo"><span class="rot">I</span><h3>Para quem compra</h3><p>Buscamos o ativo certo, inclusive entre os que não estão à venda, e negociamos em seu nome.</p><span class="ir">Quero adquirir →</span></a></li>
           <li class="rv"><a href="#conversa" data-assunto="Vender um ativo"><span class="rot">II</span><h3>Para quem vende</h3><p>Apresentamos o ativo a compradores qualificados, sem anúncio público e sem expor o proprietário.</p><span class="ir">Quero vender →</span></a></li>
-          <li class="rv"><a href="#conversa" data-assunto="Encontrar algo específico"><span class="rot">III</span><h3>Para quem procura</h3><p>Uma peça rara, um contato, uma oportunidade: partimos da sua descrição e voltamos com o que encontrarmos.</p><span class="ir">Tenho uma busca →</span></a></li>
+          <li class="rv"><a href="#conversa" data-assunto="Encontrar algo específico"><span class="rot">III</span><h3>Para quem procura</h3><p>Uma peça rara, um contato, uma oportunidade: partimos da sua descrição e voltamos com o que encontrarmos.</p><span class="ir">Quero encontrar algo →</span></a></li>
         </ul>
       </div>
     </section>
@@ -88,27 +87,27 @@
     </div>
 
     <div class="sequencia">
-      <article class="item" id="aviacao">
-        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1566212775038-532d06eda485?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+      <article class="item" id="aviacao" data-mercado="Aviação executiva">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1566212775038-532d06eda485?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1566212775038-532d06eda485?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1566212775038-532d06eda485?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1566212775038-532d06eda485?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1566212775038-532d06eda485?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1200" height="792" alt=""></div>
         <div class="rv">
           <span class="n">01</span>
           <h2>Aviação executiva</h2>
-          <p>Jatos e turboélices executivos. Buscamos a aeronave adequada ao seu uso, inclusive as que o proprietário não colocou à venda, e apresentamos a sua a compradores qualificados sem anúncio público.</p>
+          <p>Jatos e turboélices executivos. Buscamos a aeronave adequada ao seu uso, inclusive entre as que os donos ainda não colocaram à venda. Se você quer vender, apresentamos a sua a compradores qualificados, sem anúncio público.</p>
           <p>Histórico, documentação e inspeção vêm antes de qualquer proposta.</p>
           <div class="modos">Compra · Venda · Busca</div>
         </div>
       </article>
-      <article class="item" id="nautica">
-        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+      <article class="item" id="nautica" data-mercado="Náutica">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1598737285721-29346a5c9278?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1200" height="726" alt=""></div>
         <div class="rv">
           <span class="n">02</span>
           <h2>Náutica</h2>
-          <p>Iates a motor e a vela, de proprietário a proprietário. Organizamos a venda reservada, a busca por um modelo específico e a conversa entre as partes, com os especialistas certos ao lado.</p>
+          <p>Iates a motor e a vela, de proprietário a proprietário. Organizamos a venda reservada, a busca por um modelo específico e a conversa entre as partes, com os especialistas certos ao nosso lado.</p>
           <div class="modos">Compra · Venda · Busca</div>
         </div>
       </article>
-      <article class="item" id="automoveis">
-        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+      <article class="item" id="automoveis" data-mercado="Automóveis de coleção">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1780764717732-12c8a6fcf670?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1200" height="798" alt=""></div>
         <div class="rv">
           <span class="n">03</span>
           <h2>Automóveis de coleção</h2>
@@ -116,8 +115,8 @@
           <div class="modos">Compra · Venda · Busca</div>
         </div>
       </article>
-      <article class="item" id="relojoaria">
-        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1712890933285-7a4371686947?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+      <article class="item" id="relojoaria" data-mercado="Relojoaria e joalheria">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1712890933285-7a4371686947?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1712890933285-7a4371686947?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1712890933285-7a4371686947?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1712890933285-7a4371686947?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1712890933285-7a4371686947?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1200" height="900" alt=""></div>
         <div class="rv">
           <span class="n">04</span>
           <h2>Relojoaria e joalheria</h2>
@@ -125,8 +124,8 @@
           <div class="modos">Compra · Venda · Busca</div>
         </div>
       </article>
-      <article class="item" id="arte">
-        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+      <article class="item" id="arte" data-mercado="Arte e colecionáveis">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1647792845543-a8032c59cbdf?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1200" height="678" alt=""></div>
         <div class="rv">
           <span class="n">05</span>
           <h2>Arte e colecionáveis</h2>
@@ -134,8 +133,8 @@
           <div class="modos">Compra · Venda · Busca</div>
         </div>
       </article>
-      <article class="item" id="imoveis">
-        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=1400&q=75&auto=format&fit=crop" alt=""></div>
+      <article class="item" id="imoveis" data-mercado="Imóveis excepcionais">
+        <div class="foto rv"><img loading="lazy" src="https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1735198430590-ed070f96721c?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1200" height="798" alt=""></div>
         <div class="rv">
           <span class="n">06</span>
           <h2>Imóveis excepcionais</h2>
@@ -146,13 +145,13 @@
     </div>
 
     <section class="faixa escuro" id="acesso" aria-labelledby="t-acesso">
-      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=1400&q=75&auto=format&fit=crop" alt=""></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=800&q=60&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=480&q=60&auto=format&fit=crop 480w, https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=800&q=60&auto=format&fit=crop 800w, https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=1200&q=60&auto=format&fit=crop 1200w, https://images.unsplash.com/photo-1764083029048-75497d17f7eb?w=1600&q=60&auto=format&fit=crop 1600w" sizes="(max-width: 960px) 100vw, 50vw" width="1200" height="798" alt=""></figure>
       <div class="texto">
         <span class="rot">07 · Acesso estratégico</span>
         <h2 id="t-acesso">E tudo o que <em>não cabe</em> numa lista.</h2>
-        <p>Nem toda demanda tem categoria. Uma apresentação a alguém difícil de alcançar, um comprador para algo que ainda não está à venda, um parceiro para um projeto que precisa da pessoa certa.</p>
+        <p>Nem toda demanda tem categoria. Por exemplo: uma apresentação a alguém difícil de alcançar, um comprador para algo que ainda não está à venda, um parceiro para um projeto que precisa da pessoa certa.</p>
         <p>Se você não encontrou o seu caso acima, é provável que ele esteja aqui.</p>
-        <a class="btn" href="#conversa" data-assunto="Uma conexão específica" data-categoria="Acesso estratégico">Apresentar uma demanda</a>
+        <a class="btn" href="#conversa" data-categoria="Acesso estratégico">Apresentar uma demanda</a>
       </div>
     </section>
 
@@ -172,18 +171,18 @@
       <div>
         <span class="rot">Confidencialidade</span>
         <h2 id="t-reserva">O rigor fica <em>do nosso lado.</em></h2>
-        <p>Depois da primeira conversa, cada negociação ganha um dossiê próprio: referência, acordo de confidencialidade, mandato e validação das partes.</p>
+        <p>Quando a negociação avança, ela ganha um dossiê próprio: referência, acordo de confidencialidade, mandato e validação das partes.</p>
         <p>Você não precisa preparar nada disso para começar. Pedimos cada documento no momento em que ele passa a ser necessário.</p>
       </div>
       <div class="rv">
         <div class="folha" aria-label="Exemplo ilustrativo de folha de rosto de um dossiê">
-          <div class="topo-f"><span>Aethelred Private · Dossiê</span><span>Fls. 01</span></div>
+          <div class="topo-f"><span>Aethelred Private · Dossiê</span><span>Fl. 01</span></div>
           <dl>
-            <dt>Referência</dt><dd>AP-AV-[nº]</dd>
+            <dt>Referência</dt><dd>AP-AV-<span class="tarja" style="width:3em" role="img" aria-label="Número reservado"></span></dd>
             <dt>Natureza</dt><dd>Aquisição</dd>
-            <dt>Ativo</dt><dd><span class="tarja" style="width:9em" aria-label="Dado reservado"></span></dd>
-            <dt>Contraparte</dt><dd><span class="tarja" style="width:11em" aria-label="Dado reservado"></span></dd>
-            <dt>Valor</dt><dd><span class="tarja" style="width:6em" aria-label="Dado reservado"></span></dd>
+            <dt>Ativo</dt><dd><span class="tarja" style="width:9em" role="img" aria-label="Dado reservado"></span></dd>
+            <dt>Contraparte</dt><dd><span class="tarja" style="width:11em" role="img" aria-label="Dado reservado"></span></dd>
+            <dt>Valor</dt><dd><span class="tarja" style="width:6em" role="img" aria-label="Dado reservado"></span></dd>
             <dt>Situação</dt><dd>Em validação</dd>
           </dl>
           <span class="carimbo" aria-hidden="true">Reservado<br>Aethelred</span>
@@ -196,23 +195,25 @@
       <div class="chamada">
         <span class="rot">Aethelred Private</span>
         <h2 id="t-conversa">Iniciar uma <em>conversa.</em></h2>
-        <p>Não é preciso indicação nem cadastro. Diga o que você procura ou quer vender; o resto conversamos.</p>
+        <p>Não é preciso indicação nem cadastro. Diga o que você procura ou quer vender; sobre o resto, conversamos depois.</p>
         <ul class="garantias">
           <li>Quem responde é uma pessoa da Aethelred.</li>
           <li>Nenhum documento é pedido no primeiro contato.</li>
           <li>Seu contato não é compartilhado com terceiros.</li>
-          <li>Ou escreva direto: <a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></li>
+          <li>Ou escreva diretamente para: <a href="mailto:contato@aethelred.com.br">contato@aethelred.com.br</a></li>
         </ul>
       </div>
       <form class="form" data-conversa data-origem="Aethelred Private" data-email="contato@aethelred.com.br" novalidate>
         <fieldset>
-          <legend>O que você procura</legend>
+          <legend>Como podemos ajudar</legend>
           <div class="intencoes">
             <input type="radio" name="assunto" id="a1" value="Adquirir um ativo"><label for="a1">Adquirir um ativo</label>
             <input type="radio" name="assunto" id="a2" value="Vender um ativo"><label for="a2">Vender um ativo</label>
             <input type="radio" name="assunto" id="a3" value="Encontrar algo específico"><label for="a3">Encontrar algo específico</label>
-            <input type="radio" name="assunto" id="a4" value="Uma conexão específica"><label for="a4">Uma conexão específica</label>
-            <input type="radio" name="assunto" id="a5" value="Outro assunto"><label for="a5">Outro assunto</label>
+            <input type="radio" name="assunto" id="a4" value="Uma conexão com alguém"><label for="a4">Uma conexão com alguém</label>
+            <input type="radio" name="assunto" id="a5" value="Apresentar uma oportunidade"><label for="a5">Apresentar uma oportunidade</label>
+            <input type="radio" name="assunto" id="a6" value="Propor uma parceria"><label for="a6">Propor uma parceria</label>
+            <input type="radio" name="assunto" id="a7" value="Outro assunto"><label for="a7">Outro assunto</label>
           </div>
         </fieldset>
         <div>

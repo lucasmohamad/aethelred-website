@@ -1,6 +1,9 @@
 /* Aethelred — script comum: entrada suave ao rolar e formulário de conversa.
    O site é estático: o formulário monta a mensagem e abre o e-mail (ou o WhatsApp, quando houver número). */
 (function () {
+  // Sinal para o <head>: o script carregou (sem ele, a página mostra tudo depois de 3 s)
+  window.aethelred = true;
+
   // WhatsApp da Aethelred: DDI + DDD + número, só dígitos (ex.: 5511999999999). Vazio = botão escondido.
   var WHATSAPP = '';
 
@@ -38,6 +41,15 @@
       });
     });
 
+    // Vindo de um mercado (ex.: /private/#aviacao), o campo Mercado já chega marcado
+    function mercadoDoEndereco() {
+      if (!form.categoria || !location.hash) return;
+      var alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (alvo && alvo.dataset.mercado) form.categoria.value = alvo.dataset.mercado;
+    }
+    mercadoDoEndereco();
+    window.addEventListener('hashchange', mercadoDoEndereco);
+
     function montar() {
       var assunto = (form.querySelector('input[name="assunto"]:checked') || {}).value || '';
       var nome = form.nome.value.trim();
@@ -68,7 +80,7 @@
         : 'mailto:' + email + '?subject=' + encodeURIComponent(m.titulo) + '&body=' + encodeURIComponent(m.texto);
       aviso.textContent = canal === 'whatsapp'
         ? 'A mensagem foi aberta no WhatsApp. É só enviar.'
-        : 'A mensagem foi aberta no seu e-mail. Se nada abriu, escreva para ' + email + '.';
+        : 'Seu programa de e-mail deve abrir com a mensagem pronta. Se nada abrir, escreva para ' + email + '.';
       window.location.href = url;
     }
 

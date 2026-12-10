@@ -14,8 +14,11 @@ Site estático (HTML + CSS, sem build) publicado pelo GitHub Pages em **aethelre
 - `assets/css/base.css` → tokens e componentes comuns (direção A). Toda página nova usa esse arquivo; estilos específicos ficam na própria página.
 - `assets/js/site.js` → entrada suave ao rolar e formulário "Iniciar uma conversa" (abre e-mail; WhatsApp quando `WHATSAPP` estiver preenchido).
 - `_prototipos/` → estudos locais das três direções; fora do git (`.git/info/exclude`) e fora do site.
-- `assets/` → logos em PNG transparente (o vetor oficial ainda não existe); `assets/img/` → favicon e imagem de compartilhamento (og-image)
-- `404.html`, `robots.txt`, `sitemap.xml`, `CNAME` (não mexer no CNAME)
+- `assets/` → logos em PNG transparente (o vetor oficial ainda não existe). Os arquivos `*_transparent.png` são os mestres; `aethelred_full_320.png` e `aethelred_monogram_72.png` são só reduções deles, usadas nas máscaras do CSS. `assets/img/` → favicon e imagem de compartilhamento (og-image)
+- `assets/fonts/` → Newsreader e IBM Plex Mono em WOFF2 (licença SIL OFL), só a parte latina e os pesos usados; o site não chama o Google Fonts.
+- Cabeçalho: marca, `nav.menu` (o link com classe `extra` some entre 961 e 1180 px para o menu caber sobre a foto) e o botão fora do `nav`. No celular, os links viram uma segunda linha.
+- Fotos com `srcset`/`sizes` e `width`/`height`; a do navio (Export) usa `q=50` por ser pesada.
+- `404.html`, `favicon.ico`, `robots.txt` (o que vale no ar é o gerenciado pela Cloudflare), `sitemap.xml` (atualizar `lastmod` ao mudar páginas), `CNAME` (não mexer no CNAME)
 
 ## Manual da marca (edição 02, dez 2026)
 Fonte: canvas "Aethelred Private — Mockups da Home", página "Manual da marca". Resumo das regras:
